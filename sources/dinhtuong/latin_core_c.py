@@ -234,7 +234,12 @@ def L_Germandbls():
     # L-ẞ-b (1.010, designer: 'Bụng gấp của ký tự tiếng đức phải sâu thêm mới đúng'): the fold reaches deeper in - the
     # diagonal lands 0.30 of the way from the stem (was 0.45), so it runs longer and the upper counter opens
     xj = V + 0.30 * (W - V)                         # the diagonal lands on the bowl's top bar here
-    dw = diag_dx(DIAG, xt - xj, top - yj)
+    # L-ẞ-d (1.011, designer: 'ẞ độ dày thanh xéo hơi dày so với các thanh xéo khác'): the diagonal's width is solved
+    # on the stroke as drawn - its centre line runs xj + dw/2 -> xt - dw/2 over ym -> top - so its perpendicular weight
+    # is DIAG like every other diagonal (solved over xt - xj and top - yj it came out ~20 % heavier: 106 vs 85-91 u)
+    dw = diag_dx(DIAG, xt - xj, top - ym)
+    for _ in range(20):
+        dw = diag_dx(DIAG, xt - xj - dw, top - ym)
     kd = (xt - dw - xj) / (top - ym)                # the diagonal's inner edge: x = xj + kd (y - ym)
     xr = lambda y: xj + dw + (xt - xj - dw) * (y - ym) / (top - ym)   # ... and its outer edge
     ops = [('add', fstem(0, 0, V, top, top=False)),

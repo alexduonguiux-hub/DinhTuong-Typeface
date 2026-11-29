@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.011 (2026-11-29)
+ẞ's diagonal weighs what every other diagonal weighs.
+
+### Letters
+- **ẞ (L-ẞ-d**, 'ẞ độ dày thanh xéo hơi dày so với các thanh xéo khác'): the diagonal's width is solved on the stroke
+  as drawn (its centre line from xj + dw/2 at ym to xt - dw/2 at the top), so its perpendicular weight is DIAG. Solved
+  over xt - xj and top - yj it came out about 30 % heavier, more so once L-ẞ-b made it steeper: 115 / 137 / 175 / 195
+  -> 88 / 103 / 130 / 145 (V and A: 90 / 103 / 131 / 147).
+
+### QA
+Font Bakery PASS (no new results); variable font = static fonts at all four masters; no area shrink or uneven step from
+400 to 800; no level points off the guidelines; build = reference in all four weights.
+
 ## 1.010 (2026-11-29)
 Heavier weights keep Regular's proportions; the ẞ folds deeper; the symbols are rebuilt; B and 8 stand on their larger
 lower bowls. (Revised 2026-11-24 and 2026-11-29: the first 1.010 build of 2026-11-23 took half the width growth; the
