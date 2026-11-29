@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.011 (2026-11-29)
-B and 8 stand on their larger lower bowls; the 2's hook reaches out to its foot.
+B and 8 stand on their larger lower bowls; the 2's hook reaches out to its foot; ẞ's top fold is one clean edge.
 
 ### Letters and figures
 - **B, 8 (B1**, 'bụng dưới B nhỏ hơn bụng trên có là sai không?' -> 'làm B1 luôn, áp dụng cho cả số 8'): the lower
@@ -11,6 +11,9 @@ B and 8 stand on their larger lower bowls; the 2's hook reaches out to its foot.
   8 u taller. Now B 221 / 235, 8 235 / 248 in Regular (lower / upper 1.055-1.065 in all weights). Widths unchanged.
 - **2 (R15f**, 'đầu móc số 2 hơi thụt vào'): the hook reaches the ring's left edge, over the foot's left end (it
   reached 0.84 of the ring's half-width and stood ~35 u inside).
+- **ẞ (L-ẞ-c**, 'ẞ dư nét ở chỗ gấp phía trên'): the top bar's right end is cut along the diagonal's outer edge, which
+  runs on as one slanted line to the top. The bar's vertical end stood past the diagonal at the bar's underside - a
+  step the flare rule turned into a lip.
 
 ### QA
 Font Bakery PASS (no new results); variable font = static fonts at all four masters; no area shrink or uneven step from

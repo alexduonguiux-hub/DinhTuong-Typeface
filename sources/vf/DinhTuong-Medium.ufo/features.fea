@@ -9866,7 +9866,7 @@ feature kern {
     pos uni1E9E Wgrave -45;
     pos uni1E9E Wacute -45;
     pos uni1E9E Wdieresis -45;
-    pos uni1E9E uni1EC9 -10;
+    pos uni1E9E uni1EC9 -5;
     pos uni1E9E Ygrave -45;
     pos uni1E9E uni1EF4 -45;
     pos uni1E9E uni1EF6 -45;
