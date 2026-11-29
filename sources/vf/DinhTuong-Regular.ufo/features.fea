@@ -724,15 +724,15 @@ feature kern {
     pos A uni1EF6 -95;
     pos A uni1EF8 -95;
     pos B G -30;
-    pos B O -30;
+    pos B O -25;
     pos B S -55;
     pos B U -25;
-    pos B V -60;
-    pos B Ograve -30;
-    pos B Oacute -30;
-    pos B Ocircumflex -30;
-    pos B Otilde -30;
-    pos B Odieresis -30;
+    pos B V -55;
+    pos B Ograve -25;
+    pos B Oacute -25;
+    pos B Ocircumflex -25;
+    pos B Otilde -25;
+    pos B Odieresis -25;
     pos B Ugrave -25;
     pos B Uacute -25;
     pos B Ucircumflex -25;
@@ -741,8 +741,8 @@ feature kern {
     pos B Gbreve -30;
     pos B Gdotaccent -30;
     pos B uni0122 -30;
-    pos B Obreve -30;
-    pos B Ohungarumlaut -30;
+    pos B Obreve -25;
+    pos B Ohungarumlaut -25;
     pos B Sacute -55;
     pos B Scircumflex -55;
     pos B Scedilla -55;
@@ -753,22 +753,22 @@ feature kern {
     pos B Uring -25;
     pos B Uhungarumlaut -25;
     pos B Uogonek -25;
-    pos B Ohorn -30;
+    pos B Ohorn -25;
     pos B Uhorn -25;
     pos B uni0218 -55;
     pos B uni1EC9 -5;
-    pos B uni1ECC -30;
-    pos B uni1ECE -30;
-    pos B uni1ED0 -30;
-    pos B uni1ED2 -30;
-    pos B uni1ED4 -30;
-    pos B uni1ED6 -30;
-    pos B uni1ED8 -30;
-    pos B uni1EDA -30;
-    pos B uni1EDC -30;
-    pos B uni1EDE -30;
-    pos B uni1EE0 -30;
-    pos B uni1EE2 -30;
+    pos B uni1ECC -25;
+    pos B uni1ECE -25;
+    pos B uni1ED0 -25;
+    pos B uni1ED2 -25;
+    pos B uni1ED4 -25;
+    pos B uni1ED6 -25;
+    pos B uni1ED8 -25;
+    pos B uni1EDA -25;
+    pos B uni1EDC -25;
+    pos B uni1EDE -25;
+    pos B uni1EE0 -25;
+    pos B uni1EE2 -25;
     pos B uni1EE4 -25;
     pos B uni1EE6 -25;
     pos B uni1EE8 -25;
@@ -3103,7 +3103,7 @@ feature kern {
     pos r numbersign 35;
     pos r percent 35;
     pos r parenleft 10;
-    pos r two 15;
+    pos r two 30;
     pos r five 20;
     pos r six 5;
     pos r eight 10;
@@ -5306,6 +5306,7 @@ feature kern {
     pos igrave exclam 20;
     pos igrave percent 35;
     pos igrave one 45;
+    pos igrave two 30;
     pos igrave three 30;
     pos igrave five 15;
     pos igrave seven 40;
@@ -5362,6 +5363,7 @@ feature kern {
     pos igrave y -10;
     pos igrave z -10;
     pos igrave ordfeminine 15;
+    pos igrave uni00B2 30;
     pos igrave uni00B3 10;
     pos igrave mu -10;
     pos igrave Ecircumflex 15;
@@ -5446,6 +5448,7 @@ feature kern {
     pos iacute exclam 25;
     pos iacute percent 35;
     pos iacute one 45;
+    pos iacute two 30;
     pos iacute three 30;
     pos iacute five 15;
     pos iacute seven 40;
@@ -5502,7 +5505,7 @@ feature kern {
     pos iacute y -10;
     pos iacute z -10;
     pos iacute ordfeminine 15;
-    pos iacute uni00B2 15;
+    pos iacute uni00B2 35;
     pos iacute uni00B3 10;
     pos iacute mu -10;
     pos iacute Ecircumflex 20;
@@ -5704,6 +5707,7 @@ feature kern {
     pos idieresis question -5;
     pos idieresis T 15;
     pos idieresis W 5;
+    pos idieresis uni00B2 5;
     pos idieresis igrave 80;
     pos idieresis iacute 80;
     pos idieresis icircumflex 45;
@@ -7045,6 +7049,7 @@ feature kern {
     pos itilde x -10;
     pos itilde y -10;
     pos itilde z -10;
+    pos itilde uni00B2 5;
     pos itilde mu -10;
     pos itilde uni00B9 5;
     pos itilde acircumflex -5;
@@ -7125,6 +7130,7 @@ feature kern {
     pos Ibreve uni1EC9 -5;
     pos ibreve exclam 15;
     pos ibreve one 5;
+    pos ibreve two 10;
     pos ibreve three 5;
     pos ibreve five 5;
     pos ibreve seven 30;
@@ -7173,7 +7179,7 @@ feature kern {
     pos ibreve x -10;
     pos ibreve y -10;
     pos ibreve z -10;
-    pos ibreve uni00B2 5;
+    pos ibreve uni00B2 25;
     pos ibreve mu -10;
     pos ibreve Egrave 5;
     pos ibreve Eacute 5;
@@ -7376,6 +7382,7 @@ feature kern {
     pos jcircumflex exclam 5;
     pos jcircumflex percent 25;
     pos jcircumflex one 15;
+    pos jcircumflex two 15;
     pos jcircumflex three 10;
     pos jcircumflex seven 5;
     pos jcircumflex nine 5;
@@ -7575,7 +7582,6 @@ feature kern {
     pos uni0136 uni1EF8 -17;
     pos uni0137 numbersign 10;
     pos uni0137 percent 10;
-    pos uni0137 two 10;
     pos uni0137 A 25;
     pos uni0137 X 30;
     pos uni0137 f 40;
@@ -8287,7 +8293,7 @@ feature kern {
     pos racute percent 35;
     pos racute parenleft 10;
     pos racute one 35;
-    pos racute two 15;
+    pos racute two 35;
     pos racute five 20;
     pos racute six 5;
     pos racute seven 30;
@@ -8354,7 +8360,7 @@ feature kern {
     pos racute z 45;
     pos racute exclamdown 5;
     pos racute ordfeminine 20;
-    pos racute uni00B2 5;
+    pos racute uni00B2 25;
     pos racute mu 15;
     pos racute ordmasculine 20;
     pos racute Ccedilla 25;
@@ -8486,7 +8492,7 @@ feature kern {
     pos rcaron numbersign 35;
     pos rcaron percent 35;
     pos rcaron parenleft 10;
-    pos rcaron two 15;
+    pos rcaron two 30;
     pos rcaron five 20;
     pos rcaron six 5;
     pos rcaron eight 10;
@@ -10706,6 +10712,7 @@ feature kern {
     pos Uhorn Y 35;
     pos Uhorn Z 15;
     pos Uhorn backslash 15;
+    pos Uhorn uni00B2 5;
     pos Uhorn uni00B9 5;
     pos Uhorn Agrave -45;
     pos Uhorn Aacute -45;
@@ -11339,7 +11346,7 @@ feature kern {
     pos uni1E9E Wgrave -50;
     pos uni1E9E Wacute -50;
     pos uni1E9E Wdieresis -50;
-    pos uni1E9E uni1EC9 -10;
+    pos uni1E9E uni1EC9 -5;
     pos uni1E9E Ygrave -50;
     pos uni1E9E uni1EF4 -50;
     pos uni1E9E uni1EF6 -50;
@@ -13118,6 +13125,7 @@ feature kern {
     pos uni1EE8 Y 35;
     pos uni1EE8 Z 15;
     pos uni1EE8 backslash 15;
+    pos uni1EE8 uni00B2 5;
     pos uni1EE8 uni00B9 5;
     pos uni1EE8 Acircumflex -45;
     pos uni1EE8 Adieresis -45;
@@ -13211,6 +13219,7 @@ feature kern {
     pos uni1EEA Y 35;
     pos uni1EEA Z 15;
     pos uni1EEA backslash 15;
+    pos uni1EEA uni00B2 5;
     pos uni1EEA uni00B9 5;
     pos uni1EEA Acircumflex -45;
     pos uni1EEA Adieresis -45;
@@ -13304,6 +13313,7 @@ feature kern {
     pos uni1EEC Y 35;
     pos uni1EEC Z 15;
     pos uni1EEC backslash 15;
+    pos uni1EEC uni00B2 5;
     pos uni1EEC uni00B9 5;
     pos uni1EEC Acircumflex -45;
     pos uni1EEC Adieresis -45;
@@ -13397,6 +13407,7 @@ feature kern {
     pos uni1EEE Y 35;
     pos uni1EEE Z 15;
     pos uni1EEE backslash 15;
+    pos uni1EEE uni00B2 5;
     pos uni1EEE uni00B9 5;
     pos uni1EEE Acircumflex -45;
     pos uni1EEE Adieresis -45;
@@ -13490,6 +13501,7 @@ feature kern {
     pos uni1EF0 Y 35;
     pos uni1EF0 Z 15;
     pos uni1EF0 backslash 15;
+    pos uni1EF0 uni00B2 5;
     pos uni1EF0 uni00B9 5;
     pos uni1EF0 Acircumflex -45;
     pos uni1EF0 Adieresis -45;
@@ -13877,7 +13889,7 @@ feature kern {
     pos [quotesingle] @kR_o -10;
     pos quotesingle q -10;
     pos parenleft one 20;
-    pos parenleft two -35;
+    pos parenleft two -40;
     pos parenleft three -35;
     pos parenleft four -35;
     pos parenleft five -20;
@@ -13899,7 +13911,6 @@ feature kern {
     pos period eight -10;
     pos [period] @kR_J -10;
     pos [period] @kR_T -15;
-    pos slash two -20;
     pos slash four -35;
     pos slash seven 30;
     pos slash nine -30;
@@ -14127,6 +14138,7 @@ feature kern {
     pos @kL_A [quoteright] -30;
     pos @kL_A [quotedblright] -30;
     pos @kL_A [guilsinglright] -30;
+    pos @kL_B [parenright] -20;
     pos @kL_B [period] -20;
     pos @kL_B [two] -25;
     pos @kL_B [four] -15;
@@ -14134,7 +14146,7 @@ feature kern {
     pos @kL_B [question] -15;
     pos @kL_B @kR_A -50;
     pos @kL_B @kR_B -20;
-    pos @kL_B @kR_C -40;
+    pos @kL_B @kR_C -35;
     pos @kL_B @kR_D -20;
     pos @kL_B @kR_E -20;
     pos @kL_B [F] -20;
@@ -14145,15 +14157,15 @@ feature kern {
     pos @kL_B @kR_K -20;
     pos @kL_B @kR_L -20;
     pos @kL_B [M] -20;
-    pos @kL_B @kR_N -25;
-    pos @kL_B @kR_O -40;
+    pos @kL_B @kR_N -20;
+    pos @kL_B @kR_O -35;
     pos @kL_B [P] -20;
     pos @kL_B [Q] -25;
     pos @kL_B @kR_R -20;
     pos @kL_B @kR_S -60;
     pos @kL_B @kR_T -80;
     pos @kL_B @kR_U -35;
-    pos @kL_B [V] -65;
+    pos @kL_B [V] -60;
     pos @kL_B @kR_W -55;
     pos @kL_B [X] -65;
     pos @kL_B @kR_Y -75;
@@ -15375,6 +15387,7 @@ feature kern {
     pos @kL_r [period] -40;
     pos @kL_r [zero] 20;
     pos @kL_r [one] 25;
+    pos @kL_r [two] 15;
     pos @kL_r [three] 25;
     pos @kL_r [five] 15;
     pos @kL_r [nine] 30;
@@ -15629,7 +15642,7 @@ feature kern {
     pos @kL_z [braceright] -20;
     pos @kL_z [ellipsis] 25;
     pos braceleft one -50;
-    pos braceleft two -35;
+    pos braceleft two -40;
     pos braceleft three -35;
     pos braceleft four -35;
     pos braceleft seven -40;
@@ -15649,7 +15662,7 @@ feature kern {
     pos [braceleft] @kR_y -25;
     pos [braceleft] @kR_z -25;
     pos exclamdown one -50;
-    pos exclamdown two -25;
+    pos exclamdown two -30;
     pos exclamdown three -35;
     pos exclamdown four -30;
     pos exclamdown seven -60;
@@ -15769,7 +15782,7 @@ feature kern {
     pos [quotedblleft] @kR_y -25;
     pos [quotedblleft] @kR_z -25;
     pos guilsinglleft one -50;
-    pos guilsinglleft two -35;
+    pos guilsinglleft two -40;
     pos guilsinglleft seven -55;
     pos [guilsinglleft] @kR_A -30;
     pos [guilsinglleft] @kR_J -45;

@@ -25,14 +25,14 @@
       <point x="524" y="568"/>
       <point x="470" y="650"/>
       <point x="390" y="687" type="curve"/>
-      <point x="300" y="729"/>
-      <point x="184" y="712"/>
-      <point x="98" y="643" type="curve"/>
-      <point x="98.0" y="593.6666666666666"/>
-      <point x="98.0" y="544.3333333333334"/>
-      <point x="98" y="495" type="curve"/>
-      <point x="166" y="549"/>
-      <point x="268" y="608"/>
+      <point x="294" y="732"/>
+      <point x="162" y="713"/>
+      <point x="60" y="635" type="curve"/>
+      <point x="60.0" y="588.3333333333334"/>
+      <point x="60.0" y="541.6666666666666"/>
+      <point x="60" y="495" type="curve"/>
+      <point x="154" y="567"/>
+      <point x="270" y="607"/>
       <point x="326" y="572" type="curve"/>
       <point x="354" y="555"/>
       <point x="372" y="516"/>

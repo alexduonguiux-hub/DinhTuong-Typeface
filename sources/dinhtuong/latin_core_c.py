@@ -236,8 +236,13 @@ def L_Germandbls():
     xj = V + 0.30 * (W - V)                         # the diagonal lands on the bowl's top bar here
     dw = diag_dx(DIAG, xt - xj, top - yj)
     kd = (xt - dw - xj) / (top - ym)                # the diagonal's inner edge: x = xj + kd (y - ym)
+    xr = lambda y: xj + dw + (xt - xj - dw) * (y - ym) / (top - ym)   # ... and its outer edge
     ops = [('add', fstem(0, 0, V, top, top=False)),
-           ('add', rect(V / 2, top - H, xt, top)),
+           # L-ẞ-c (1.010, designer: 'ẞ dư nét ở chỗ gấp phía trên'): the top bar's right end is cut along the diagonal's
+           # outer edge, so that edge runs on as ONE slanted line to the top (the bar's vertical end stood past the
+           # diagonal at the bar's underside: a step, which the flare rule then flared into a lip)
+           ('group', [('add', rect(V / 2, top - H, xt, top)),
+                      ('sub', poly([(xr(top - H - 1), top - H - 1), (W + 50, top - H - 1), (W + 50, top + 1), (xr(top + 1), top + 1)]))]),
            ('add', poly([(xj, ym), (xj + dw, ym), (xt, top), (xt - dw, top)])),
            ('group', [('add', rrect(V / 2, 0, W, yj, (0, FULL, FULL, 0))),
                       ('sub', rrect(V - 1, H, W - V, ym, (0, FULL, FULL, 0))),
