@@ -47,6 +47,9 @@ Heavier weights keep Regular's proportions; the ẞ folds deeper. (Revised 2026-
   back out. The ring grows by its stroke's growth ('có thể tăng vòng lên khi bold 1 chút không?': 780 -> 827 in Extra
   Bold). **P5b:** the letter scales down, if it must, until it stands 50 u inside the ring (Bold ® had 10 u, Extra Bold
   touched).
+- **« » ‹ › (P7**, 'tăng « » ‹ › lên 0,75 luôn'): the chevrons weigh 0.75 of the caps stem (were 0.50), near the hyphen
+  (0.78). Each chevron grows taller by half its arms' growth over Regular, so its open end closes by half of it; the
+  second chevron of « » stands 50 u clear of the first in every weight. « advance 533 / 542 / 552 / 556 (was 500).
 
 ### QA tools
 - **Stroke-weight QA** (new, run on every symbol): the stroke widths along each glyph's medial axis, per weight,

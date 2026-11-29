@@ -633,7 +633,7 @@ def S_perthousand():
 
 
 def S_single_guil():
-    l = [(op, transform(c, lambda x, y: (x * 0.5, F.MATH_Y + (y - F.MATH_Y) * 0.62))) for op, c in F._chev(420 + 2 * gw('diag'), 480, 118 * F.K_)]
+    l = F.guil_chev(420 + 2 * gw('diag'))[0]          # P7: the « » chevron
     make('‹', l, 40, 40)
     make('›', F.rot180_ops(l, 105 + gw('diag') / 2, F.MATH_Y), 40, 40)
 

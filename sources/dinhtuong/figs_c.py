@@ -840,21 +840,56 @@ def p_greater():
     g.ops += rot180_ops(_chev(W, 480, 118 * K_), W / 2, MATH_Y); return _reg(g)
 
 
+GUIL_T = 177      # P7: the guillemet chevron's stroke before it is scaled (x 0.5, y 0.62); was 118
+
+
+def guil_chev(Wc):
+    """P7 (1.010 stroke QA, designer: 'tăng « » ‹ › lên 0,75 luôn'): one guillemet chevron, its stroke 0.75 of the caps
+    stem (GUIL_T K; at 118 K it measured 0.50). The chevron grows taller by half the arms' growth over Regular, so its
+    open end closes by half of it (at a fixed height Extra Bold's opening shut to 12 u). Returns (ops, dh): dh = how much
+    further the chevron's tip-to-arm run reaches."""
+    t = GUIL_T * K_
+    dt = GUIL_T / 168 * GL.DV_C                      # the arms' growth over Regular
+    H_ = 480 + 1.3 * dt                              # the opening (H_ / 2 - 1.3 t) closes by 0.65 dt, not 1.3 dt
+    ops = [(op, transform(c, lambda x, y: (x * 0.5, MATH_Y + (y - MATH_Y) * 0.62))) for op, c in _chev(Wc, H_, t)]
+    return ops, 0.8 * dt                             # the tip run is 1.6 t before the x 0.5 scale
+
+
+GUIL_GAP = 50     # P7: the white between the two chevrons of « », in every weight (Regular units, R2b)
+
+
+def _guil_pair(Wc):
+    """P7: the two chevrons of « », the second moved out until the least white between them is GUIL_GAP."""
+    one, _ = guil_chev(Wc)
+    pts = [p for _, c in one for p in _path_pts(c)]
+    segs = list(zip(pts, pts[1:] + pts[:1]))
+    def d_seg(p, a, b):
+        ax, ay = b[0] - a[0], b[1] - a[1]; L = ax * ax + ay * ay or 1e-9
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / L))
+        return _m.hypot(p[0] - a[0] - t * ax, p[1] - a[1] - t * ay)
+    def gap(sh):
+        return min(d_seg((x + sh, y), a, b) for x, y in pts for a, b in segs)
+    lo, hi = 0.0, 800.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if gap(mid) < GUIL_GAP else (lo, mid)
+    sh = hi
+    return one + shift_ops(one, sh, 0), sh + Wc * 0.5 + 10      # (ops, body width: was 440 + 1.5 e)
+
+
 def p_guillemotleft():
     e = gw('diag')                                  # R2c
-    W = 440 + 1.5 * e                               # the white between the two chevrons grows with them
+    ops, W = _guil_pair(420 + e)
     g = _g('«', W, 30, 30)
-    one = [(op, transform(c, lambda x, y: (x * 0.5, MATH_Y + (y - MATH_Y) * 0.62))) for op, c in _chev(420 + e, 480, 118 * K_)]
-    g.ops += one + shift_ops(one, 220 + e, 0)
+    g.ops += ops
     return _reg(g)
 
 
 def p_guillemotright():
     e = gw('diag')                                  # R2c
-    W = 440 + 1.5 * e
+    ops, W = _guil_pair(420 + e)
     g = _g('»', W, 30, 30)
-    one = [(op, transform(c, lambda x, y: (x * 0.5, MATH_Y + (y - MATH_Y) * 0.62))) for op, c in _chev(420 + e, 480, 118 * K_)]
-    g.ops += rot180_ops(one + shift_ops(one, 220 + e, 0), W / 2, MATH_Y)
+    g.ops += rot180_ops(ops, W / 2, MATH_Y)
     return _reg(g)
 
 
