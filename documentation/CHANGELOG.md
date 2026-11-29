@@ -39,7 +39,14 @@ Heavier weights keep Regular's proportions; the ẞ folds deeper. (Revised 2026-
 - **| ¦ × (P2**, stroke-weight QA): | and ¦ weigh 0.70 V (V - 30 grew 16 % faster than the letters); ×'s arms are
   0.834 of the math stroke (MT - 12 grew 10 % faster). They now grow with the letters.
 - **# (P4**, '# mảnh hơn † ‡ + − -> chỉnh luôn'): the stems weigh the math stroke (as + and †), the bars †'s bar
-  (0.67 -> 0.74 V).
+  (0.67 -> 0.74 V). **P6** ('dấu # nên cho nghiêng như đa số các font khác'): the stems lean 12° off vertical, at their
+  perpendicular weight, centred where the upright stems stood (advance unchanged).
+- **© ® (P5**, 'độ dày của U+00A9 và U+00AE hơi mỏng hơn các glyph còn lại'): the ring and the letter weigh the math
+  stroke (0.73 V measured; were 0.55 / 0.56 V). The letter is C / R's finished outline scaled 0.56 and emboldened
+  (every point moved along its bisector, FreeType-style: point structure kept for the variable font); R's bowl is cut
+  back out. The ring grows by its stroke's growth ('có thể tăng vòng lên khi bold 1 chút không?': 780 -> 827 in Extra
+  Bold). **P5b:** the letter scales down, if it must, until it stands 50 u inside the ring (Bold ® had 10 u, Extra Bold
+  touched).
 
 ### QA tools
 - **Stroke-weight QA** (new, run on every symbol): the stroke widths along each glyph's medial axis, per weight,

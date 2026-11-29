@@ -941,13 +941,19 @@ def p_percent():
     return _reg(g)
 
 
+NUM_SLANT = 12.0   # deg, P6
+
+
 def p_numbersign():
     W = 560 + gw('straight')                        # R2c
     g = _g('#', W, 24, 24)
     s, b = MT_, 110 * K_          # P4 (1.010 stroke QA, designer: '# mảnh hơn † ‡ + − -> chỉnh luôn'): the stems weigh the math
                                   # stroke (as + and the dagger's stem), the bars the dagger's bar (were 112 K / 104 K: 0.67 V)
-    for x in (120, W - 120 - s):
-        g.add(rect(x, 0, x + s, CAP))
+    # P6 (1.010, designer: 'dấu # nên cho nghiêng như đa số các font khác'): the stems lean NUM_SLANT off vertical, keeping
+    # their perpendicular weight and their centres at mid-height where the upright stems stood (the advance is unchanged)
+    dx = CAP * _m.tan(_m.radians(NUM_SLANT)); sw = s / _m.cos(_m.radians(NUM_SLANT))
+    for xc in (120 + s / 2, W - 120 - s / 2):
+        g.add(poly([(xc - dx / 2 - sw / 2, 0), (xc - dx / 2 + sw / 2, 0), (xc + dx / 2 + sw / 2, CAP), (xc + dx / 2 - sw / 2, CAP)]))
     for y in (180, CAP - 180 - b):
         g.add(rect(0, y, W, y + b))
     return _reg(g)
