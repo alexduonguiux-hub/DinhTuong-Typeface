@@ -533,7 +533,9 @@ def fig7():
 def fig8():
     W = 500 + gw('round')
     g = _g('8', W, SBF, SBF)
-    ym = 316
+    # B1 (1.011, 'áp dụng cho cả số 8'): the lower counter stands B1_K taller than the upper one, as in B (was ym 316:
+    # Regular's upper counter 8 u taller). Upper counter = CAP + OV - ym - 1.84 H, lower = ym + OV - 1.08 H.
+    ym = (GL.B1_K * (CAP + OV_C - 1.84 * H) - OV_C + 1.08 * H) / (1 + GL.B1_K)
     # 26/10 sync: both bowls are true ellipses (outer + counter), same family as the 6/9 bowl
     g.group([('add', _oval(34, ym, W - 34, CAP + OV_C)),
              ('sub', _oval(34 + V * 0.92, ym + H * 0.92, W - 34 - V * 0.92, CAP + OV_C - H * 0.92))])   # audit: 8 was the darkest figure

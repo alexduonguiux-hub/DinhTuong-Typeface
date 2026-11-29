@@ -47,6 +47,7 @@ KC = 0.56
 G2_EPS = float(os.environ.get('G2_EPS', '0.8'))   # R5g: the blend starts this far outside the round (no coincident edges)
 ARM_PAR = os.environ.get('ARM_PAR', '1') == '1'   # R5h: the arm keeps one thickness to the cut (no taper)
 S_CUT_IN = ((52.0, 35.0), (25.0, 14.0))   # W1-c: S cut insets (top, bottom), Regular -> Bold
+FIG2_REACH = 1.0    # R15f: the 2's hook reach / the ring's half-width (R15e: 0.84)
 S_EXT_CAP = (13.0, 8.0)   # F7d-b: S (caps) Bold terminals reach this much further than the R2b floor (top, bottom)
 G2_PRE = float(os.environ.get('G2_PRE', '25'))   # R5g: the arm leaves the round this many degrees before its extreme point
 SPINE = float(os.environ.get('SPINE', 1.10))   # R11: the S spine is the heaviest part (TypeDrawers: "esses need to be thickest in the spine")
@@ -1035,7 +1036,9 @@ class Build:
         cx, cy = W / 2, (yb + top) / 2
         rxo, ryo = W / 2, (top - yb) / 2
         rxi, ryi = rxo - V, ryo - H
-        kw2 = dict(reach=0.84 * rxo) if os.environ.get('FIG2', 'r15e') == 'r15e' else {}   # R15e: the sample's tail reaches 0.84 of the ring's half-width
+        # R15e: the sample's tail reached 0.84 of the ring's half-width; R15f (1.011, designer: 'đầu móc số 2 hơi thụt vào'):
+        # it reaches the ring's left edge, standing over the foot's left end (it stood ~35 u inside it)
+        kw2 = dict(reach=FIG2_REACH * rxo) if os.environ.get('FIG2', 'r15e') == 'r15e' else {}
         t = self.tail(G, cx, top - H, V, V, 'l', 'up', tip_limit=cy + 0.3 * H * self.k, cry=ryi, ring=(cy, rxo, ryo), **kw2)
         dz = 0.90 * V
         A = (0.0, min(90.0, H - 5.0) if os.environ.get('FIG2', 'r15e') == 'r15e' else 36.0)   # W1-d: 90 was 5 inside Regular's old bar (H 95); the lighter bar is lower, so the landing stays 5 inside it (QA: a needle at the bar's top)   # R15e: the diagonal's inner edge meets the bar's left end 90 up (sample)

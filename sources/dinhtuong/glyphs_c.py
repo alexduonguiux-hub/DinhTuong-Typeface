@@ -1641,10 +1641,16 @@ def cap_A():
     return reg(g)
 
 
+B1_K = 1.06        # B1: lower counter / upper counter, heights (B, 8)
+
+
 def cap_B():
     W = (528 if CAPW else 548) + gw('bowl')
     g = Glyph('B', W, SB_STRAIGHT, SB_ROUND, 0x42)
-    yb = 296
+    # B1 (1.011, designer: 'bụng dưới B nhỏ hơn bụng trên có là sai không?' -> 'làm B1 luôn'): the lower counter stands
+    # B1_K taller than the upper one in every weight - the bar sits a touch above the middle, so the letter stands on
+    # its larger lower bowl (the bar's foot was fixed at 296: Regular's lower counter was 32 u LOWER than the upper)
+    yb = (H + B1_K * (CAP - H - HM)) / (1 + B1_K)
     g.group([('add', rrect(V / 2, yb, W - 30, CAP, (0, FULL, FULL, 0))),
              ('add', rrect(V / 2, 0, W, yb + HM, (0, FULL, FULL, 0))),
              ('add', fstem(0, 0, V, CAP)),

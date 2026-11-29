@@ -84,14 +84,14 @@
       <point x="633" y="296"/>
       <point x="605" y="338"/>
       <point x="565" y="357" type="curve"/>
-      <point x="519" y="379"/>
-      <point x="460" y="370"/>
-      <point x="415" y="335" type="curve"/>
-      <point x="415.0" y="314.3333333333333"/>
-      <point x="415.0" y="293.6666666666667"/>
-      <point x="415" y="273" type="curve"/>
-      <point x="444" y="296"/>
-      <point x="498" y="338"/>
+      <point x="516" y="380"/>
+      <point x="448" y="371"/>
+      <point x="396" y="331" type="curve"/>
+      <point x="396.0" y="310.3333333333333"/>
+      <point x="396.0" y="289.6666666666667"/>
+      <point x="396" y="269" type="curve"/>
+      <point x="418" y="286"/>
+      <point x="491" y="342"/>
       <point x="541" y="314" type="curve"/>
       <point x="562" y="302"/>
       <point x="577" y="276"/>
