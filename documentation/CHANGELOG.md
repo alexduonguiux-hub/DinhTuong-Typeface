@@ -1,27 +1,9 @@
 # Changelog
 
-## 1.011 (2026-11-29)
-B and 8 stand on their larger lower bowls; the 2's hook reaches out to its foot; ẞ's top fold is one clean edge.
-
-### Letters and figures
-- **B, 8 (B1**, 'bụng dưới B nhỏ hơn bụng trên có là sai không?' -> 'làm B1 luôn, áp dụng cho cả số 8'): the lower
-  counter stands 1.06 x as tall as the upper one in every weight, so the bar / waist sits a touch above the middle and
-  the letter stands on its larger lower bowl (the rule book's crossbar principle). B's bar foot was fixed at 296, so in
-  Regular the lower counter was 32 u LOWER than the upper (212 vs 244); 8's waist (316) left Regular's upper counter
-  8 u taller. Now B 221 / 235, 8 235 / 248 in Regular (lower / upper 1.055-1.065 in all weights). Widths unchanged.
-- **2 (R15f**, 'đầu móc số 2 hơi thụt vào'): the hook reaches the ring's left edge, over the foot's left end (it
-  reached 0.84 of the ring's half-width and stood ~35 u inside).
-- **ẞ (L-ẞ-c**, 'ẞ dư nét ở chỗ gấp phía trên'): the top bar's right end is cut along the diagonal's outer edge, which
-  runs on as one slanted line to the top. The bar's vertical end stood past the diagonal at the bar's underside - a
-  step the flare rule turned into a lip.
-
-### QA
-Font Bakery PASS (no new results); variable font = static fonts at all four masters; no area shrink or uneven step from
-400 to 800; no level points off the guidelines; build = reference in all four weights (kerning rebuilt).
-
-## 1.010 (2026-11-24)
-Heavier weights keep Regular's proportions; the ẞ folds deeper. (Revised 2026-11-24: the first 1.010 build of
-2026-11-23 took half the width growth; this one takes a quarter, and adds the ẞ fold and R-colinear-b.)
+## 1.010 (2026-11-29)
+Heavier weights keep Regular's proportions; the ẞ folds deeper; the symbols are rebuilt; B and 8 stand on their larger
+lower bowls. (Revised 2026-11-24 and 2026-11-29: the first 1.010 build of 2026-11-23 took half the width growth; the
+release of 2026-11-29 08:23 had no B / 8 / 2 / ẞ-fold changes, which were first built as 1.011 and folded in here.)
 
 ### Widths
 - **W2 / W3 / W4** ('Khi bold lên các chữ hoa bị rộng ra quá nhiều làm hư form chữ', 'các chữ thường bold cũng hơi
@@ -41,6 +23,16 @@ Heavier weights keep Regular's proportions; the ẞ folds deeper. (Revised 2026-
 ### Letters
 - **ẞ (L-ẞ-b**, 'Bụng gấp của ký tự tiếng đức phải sâu thêm mới đúng'): the fold reaches deeper; its diagonal lands
   0.30 of the way from the stem (was 0.45), so it runs longer and the upper counter opens. All weights, Regular too.
+- **B, 8 (B1**, 'bụng dưới B nhỏ hơn bụng trên có là sai không?' -> 'làm B1 luôn, áp dụng cho cả số 8'): the lower
+  counter stands 1.06 x as tall as the upper one in every weight, so the bar / waist sits a touch above the middle and
+  the letter stands on its larger lower bowl (the rule book's crossbar principle). B's bar foot was fixed at 296, so in
+  Regular the lower counter was 32 u LOWER than the upper (212 vs 244); 8's waist (316) left Regular's upper counter
+  8 u taller. Now B 221 / 235, 8 235 / 248 in Regular (lower / upper 1.055-1.065 in all weights). Widths unchanged.
+- **2 (R15f**, 'đầu móc số 2 hơi thụt vào'): the hook reaches the ring's left edge, over the foot's left end (it
+  reached 0.84 of the ring's half-width and stood ~35 u inside).
+- **ẞ (L-ẞ-c**, 'ẞ dư nét ở chỗ gấp phía trên'): the top bar's right end is cut along the diagonal's outer edge, which
+  runs on as one slanted line to the top. The bar's vertical end stood past the diagonal at the bar's underside - a
+  step the flare rule turned into a lip.
 
 ### Symbols
 - **@ (R0b-3**, 'ký tự @ không nên dùng chữ a có râu móc'): the a inside is the single-storey a (bowl + stem, built as

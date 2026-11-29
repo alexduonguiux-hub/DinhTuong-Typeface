@@ -1036,7 +1036,7 @@ class Build:
         cx, cy = W / 2, (yb + top) / 2
         rxo, ryo = W / 2, (top - yb) / 2
         rxi, ryi = rxo - V, ryo - H
-        # R15e: the sample's tail reached 0.84 of the ring's half-width; R15f (1.011, designer: 'đầu móc số 2 hơi thụt vào'):
+        # R15e: the sample's tail reached 0.84 of the ring's half-width; R15f (1.010, designer: 'đầu móc số 2 hơi thụt vào'):
         # it reaches the ring's left edge, standing over the foot's left end (it stood ~35 u inside it)
         kw2 = dict(reach=FIG2_REACH * rxo) if os.environ.get('FIG2', 'r15e') == 'r15e' else {}
         t = self.tail(G, cx, top - H, V, V, 'l', 'up', tip_limit=cy + 0.3 * H * self.k, cry=ryi, ring=(cy, rxo, ryo), **kw2)
