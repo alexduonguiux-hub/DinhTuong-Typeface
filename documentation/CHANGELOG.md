@@ -3,7 +3,8 @@
 ## 1.010 (2026-11-29)
 Heavier weights keep Regular's proportions; the ẞ folds deeper; the symbols are rebuilt; B and 8 stand on their larger
 lower bowls. (Revised 2026-11-24 and 2026-11-29: the first 1.010 build of 2026-11-23 took half the width growth; the
-release of 2026-11-29 08:23 had no B / 8 / 2 / ẞ-fold changes, which were first built as 1.011 and folded in here.)
+release of 2026-11-29 08:23 had no B / 8 / 2 / ẞ-fold changes, and the 10:04 release kept ẞ's heavy diagonal; both were
+first built as 1.011 and folded in here.)
 
 ### Widths
 - **W2 / W3 / W4** ('Khi bold lên các chữ hoa bị rộng ra quá nhiều làm hư form chữ', 'các chữ thường bold cũng hơi
@@ -33,6 +34,10 @@ release of 2026-11-29 08:23 had no B / 8 / 2 / ẞ-fold changes, which were firs
 - **ẞ (L-ẞ-c**, 'ẞ dư nét ở chỗ gấp phía trên'): the top bar's right end is cut along the diagonal's outer edge, which
   runs on as one slanted line to the top. The bar's vertical end stood past the diagonal at the bar's underside - a
   step the flare rule turned into a lip.
+- **ẞ (L-ẞ-d**, 'ẞ độ dày thanh xéo hơi dày so với các thanh xéo khác'): the diagonal's width is solved on the stroke
+  as drawn (its centre line from xj + dw/2 at ym to xt - dw/2 at the top), so its perpendicular weight is DIAG. Solved
+  over xt - xj and top - yj it came out about 30 % heavier, more so once L-ẞ-b made it steeper: 115 / 137 / 175 / 195
+  -> 88 / 103 / 130 / 145 (V and A: 90 / 103 / 131 / 147).
 
 ### Symbols
 - **@ (R0b-3**, 'ký tự @ không nên dùng chữ a có râu móc'): the a inside is the single-storey a (bowl + stem, built as
