@@ -25,8 +25,10 @@ Heavier weights keep Regular's proportions; the ẞ folds deeper. (Revised 2026-
 
 ### Symbols
 - **@ (R0b-3**, 'ký tự @ không nên dùng chữ a có râu móc'): the a inside is the single-storey a (bowl + stem, built as
-  d and q), not the hooded a. **R17d** ('đuôi @ nên dài sát mép phải'): the ring's tail runs round the bottom and up
-  the right side, and ends in a level cut one foot stroke under the foot (was a vertical cut at 0.60 of the width).
+  d and q), not the hooded a. **R17d** ('đuôi @ nên dài sát mép phải', 'đuôi @ bị dính vào thân rồi'): the ring's tail
+  runs round the bottom toward the right side and ends in a vertical cut where the ring's inner edge stands one foot
+  stroke under the foot; the right side is cut level with the foot's underside, so the tail end stays a stroke clear of
+  the body in every weight (was a vertical cut at 0.60 of the width).
 - **% ‰ (P1**, 'độ dày của các số 0 của ký tự % hơi chưa ổn'): the rings weigh what the diagonal weighs (0.8 DIAG;
   their sides were 0.55 V, a quarter lighter than the diagonal); top and bottom 0.83 of the side, as in 0. The ring's
   box grows by the stroke's growth in width and half the top's growth in height (Extra Bold counter 92 x 166).
@@ -36,6 +38,8 @@ Heavier weights keep Regular's proportions; the ẞ folds deeper. (Revised 2026-
   % advance 752 / 757 / 819 / 862.
 - **| ¦ × (P2**, stroke-weight QA): | and ¦ weigh 0.70 V (V - 30 grew 16 % faster than the letters); ×'s arms are
   0.834 of the math stroke (MT - 12 grew 10 % faster). They now grow with the letters.
+- **# (P4**, '# mảnh hơn † ‡ + − -> chỉnh luôn'): the stems weigh the math stroke (as + and †), the bars †'s bar
+  (0.67 -> 0.74 V).
 
 ### QA tools
 - **Stroke-weight QA** (new, run on every symbol): the stroke widths along each glyph's medial axis, per weight,

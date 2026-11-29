@@ -944,7 +944,8 @@ def p_percent():
 def p_numbersign():
     W = 560 + gw('straight')                        # R2c
     g = _g('#', W, 24, 24)
-    s, b = 112 * K_, 104 * K_
+    s, b = MT_, 110 * K_          # P4 (1.010 stroke QA, designer: '# mảnh hơn † ‡ + − -> chỉnh luôn'): the stems weigh the math
+                                  # stroke (as + and the dagger's stem), the bars the dagger's bar (were 112 K / 104 K: 0.67 V)
     for x in (120, W - 120 - s):
         g.add(rect(x, 0, x + s, CAP))
     for y in (180, CAP - 180 - b):
@@ -1055,12 +1056,15 @@ def p_at():
             cur = nxt
         return max(xs) if xs else W
     x_end = min(W, _x_at(rrect(0, bot, W, top, FULL), yj + foot_t))
-    # R17d (1.010, designer: 'đuôi @ nên dài sát mép phải'): the ring's tail runs round the bottom and up the right
-    # side, and ends in a level cut one foot stroke under the foot - the opening between the tail and the foot is a
-    # stroke high in every weight (was a vertical cut at AT_OPEN = 0.60 of the width; a vertical cut further right
-    # crossed the ring where it already stood level with the foot and closed the opening)
-    g.ops.insert(0, ('group', ring(0, bot, W, top, 132 * K_, 118 * K_, FULL, FULL) +
-                     [('sub', rect(W / 2, yj - foot_t, W + 1, yj))]))
+    # R17d (1.010, designer: 'đuôi @ nên dài sát mép phải', then 'đuôi @ bị dính vào thân rồi'): the ring's tail runs
+    # round the bottom toward the right side and ends in a vertical cut where the ring's INNER edge - the tail's highest
+    # point at the cut - stands one foot stroke under the foot; the ring's right side is cut level with the foot's
+    # underside. The whole tail end stays a stroke clear below the body in every weight (a level cut under the foot left
+    # the tail's end tucked right under the body; the old vertical cut stood at 0.60 of the width)
+    sx, sy = 132 * K_, 118 * K_
+    x_cut = _x_at(rrect(sx, bot + sy, W - sx, top - sy, FULL), yj - foot_t)
+    g.ops.insert(0, ('group', ring(0, bot, W, top, sx, sy, FULL, FULL) +
+                     [('sub', rect(x_cut, bot - 1, W + 1, yj))]))
     g.add(rect(sx0 + round(0.93 * V) * s / 2, yj, x_end, yj + foot_t))
     return _reg(g)
 

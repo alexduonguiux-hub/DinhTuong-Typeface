@@ -20,9 +20,9 @@
       <point x="30" y="9"/>
       <point x="209" y="-170"/>
       <point x="438" y="-170" type="curve"/>
-      <point x="579" y="-170"/>
-      <point x="702" y="-101"/>
-      <point x="775" y="6" type="curve"/>
+      <point x="510" y="-170"/>
+      <point x="577" y="-152"/>
+      <point x="635" y="-121" type="curve"/>
       <point x="635" y="6" type="line"/>
       <point x="583" y="-40"/>
       <point x="514" y="-68"/>
