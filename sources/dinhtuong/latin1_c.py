@@ -397,7 +397,8 @@ def S_yen():
 
 
 def S_brokenbar():
-    ops = [('add', rect(0, -200, V - 30, 330)), ('add', rect(0, 470, V - 30, CAP + 120))]
+    t = round(0.70 * V)                              # P2 (1.010 stroke QA): the | weight (V - 30 grew 16 % faster than the letters)
+    ops = [('add', rect(0, -200, t, 330)), ('add', rect(0, 470, t, CAP + 120))]
     make('¦', ops, 60, 60)
 
 
@@ -448,10 +449,76 @@ counter. The ring is the shared middle loop; neither s's lower tail is
     make('§', ops, s.lsb, s.rsb)
 
 
+def embolden(path, d):
+    """P5: every point of a closed path (on- and off-curve) moves d outward from the ink along the bisector of its two
+    neighbours' normals, as FreeType's FT_Outline_Embolden: strokes gain 2 d, the point structure is kept (the variable
+    font's masters stay compatible). Outward = the right-hand normal of a counter-clockwise outer contour."""
+    segs = [sg for sg in path if sg[0] != 'Z']
+    pts = []
+    for sg in segs:
+        v = sg[1:]
+        pts += [(v[i], v[i + 1]) for i in range(0, len(v), 2)]
+    closed_dup = len(pts) > 1 and abs(pts[0][0] - pts[-1][0]) < 1e-9 and abs(pts[0][1] - pts[-1][1]) < 1e-9
+    P = pts[:-1] if closed_dup else pts
+    n = len(P)
+    def unit(a, b):
+        x, y = b[0] - a[0], b[1] - a[1]; L = _m.hypot(x, y)
+        return (x / L, y / L) if L > 1e-9 else None
+    out = []
+    for i in range(n):
+        p = P[i]
+        j = (i - 1) % n
+        while unit(P[j], p) is None and j != i: j = (j - 1) % n
+        k = (i + 1) % n
+        while unit(p, P[k]) is None and k != i: k = (k + 1) % n
+        a, c = unit(P[j], p), unit(p, P[k])
+        if a is None or c is None:
+            out.append(p); continue
+        na, nc = (a[1], -a[0]), (c[1], -c[0])
+        dot = na[0] * nc[0] + na[1] * nc[1]
+        f = d / max(1 + dot, 0.25)                 # sharp corners: capped (no spikes)
+        out.append((p[0] + (na[0] + nc[0]) * f, p[1] + (na[1] + nc[1]) * f))
+    if closed_dup: out.append(out[0])
+    res, q = [], 0
+    for sg in path:
+        if sg[0] == 'Z':
+            res.append(sg); continue
+        m = (len(sg) - 1) // 2
+        res.append((sg[0],) + tuple(c for pt in out[q:q + m] for c in pt)); q += m
+    return res
+
+
+def _emboldened(ops, d):
+    """embolden every contour of a finished (one-level 'add') outline; d's sign follows the outer contour's turn."""
+    from geo import flatten
+    def area(pth):
+        f = flatten(pth, 8); return sum(f[i][0] * f[(i + 1) % len(f)][1] - f[(i + 1) % len(f)][0] * f[i][1] for i in range(len(f))) / 2
+    big = max((c for _, c in ops), key=lambda c: abs(area(c)))
+    sgn = 1 if area(big) > 0 else -1
+    # a contour turning the other way is a counter (R's bowl): it is cut out after the parts are added
+    adds = [('add', embolden(c, sgn * d)) for _, c in ops if area(c) * sgn > 0]
+    subs = [('sub', embolden(c, sgn * d)) for _, c in ops if area(c) * sgn < 0]
+    return adds + subs
+
+
+CIRC_S = 0.56      # the letter inside © ®
+
+
+CIRC_W, CIRC_GAP = 780, 50     # Regular ring; least white between the letter and the ring (P5b)
+
+
+def circ_ring_w():
+    """P5 (designer: 'có thể tăng vòng lên khi bold 1 chút không?'): the ring's diameter grows by the ring stroke's
+    growth over Regular (MT = 124 K), so its inside closes by one growth, not two (Extra Bold 780 -> 827)."""
+    return CIRC_W + 124 / 168 * GL.DV_C
+
+
 def _circled(ch, inner_ops):
-    W = 780
+    W = circ_ring_w()
     cy = CAP / 2
-    ops = [('group', ring(0, cy - W / 2, W, cy + W / 2, 92 * GL.WKC, 92 * GL.WKC, FULL, FULL))]
+    # P5 (1.010, designer: 'độ dày của U+00A9 và U+00AE hơi mỏng hơn các glyph còn lại'): the ring and the letter weigh the
+    # math stroke MT (0.74 V, as # + † and near @ %): the ring was 92 K = 0.55 V, the letter 0.56 V (C / R scaled 0.56)
+    ops = [('group', ring(0, cy - W / 2, W, cy + W / 2, F.MT_, F.MT_, FULL, FULL))]
     b = bounds(inner_ops)
     iw, ih = b[2] - b[0], b[3] - b[1]
     ops += shift_ops(inner_ops, W / 2 - (b[0] + iw / 2), cy - (b[1] + ih / 2))
@@ -462,9 +529,21 @@ def S_copy_reg():
     # D7-b (QA): © scales C's FINISHED outline (one contour), not its construction - re-running the boolean at 0.56
     # split Medium's arm differently from Regular / Bold (a kink in the variable font)
     import booleng
-    c_out = [('add', p) for p in booleng.evaluate(G['C'].ops)]
-    _circled('©', [('group', tf_ops(c_out, lambda x, y: (x * 0.56, y * 0.56)))])
-    _circled('®', [('group', scaled('R', 0.56))])
+    d = (F.MT_ - CIRC_S * V) / 2                  # P5: what each side gains so the scaled letter's stems weigh MT
+    r_in = circ_ring_w() / 2 - F.MT_
+    for ch, src in (('©', 'C'), ('®', 'R')):
+        out = [('add', p) for p in booleng.evaluate(G[src].ops)]   # the FINISHED outline, one contour per part
+        # P5b (QA: Bold ® came within 10 u of the ring, Extra Bold touched it): the letter is scaled down from CIRC_S, if
+        # it has to be, until all of it stands CIRC_GAP inside the ring (centred as _circled centres it)
+        sc = CIRC_S
+        while True:
+            inner = _emboldened(tf_ops(out, lambda x, y, sc=sc: (x * sc, y * sc)), d)
+            b = bounds(inner); cx0, cy0 = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            far = max(_m.hypot(x - cx0, y - cy0) for _, c in inner for x, y in F._path_pts(c))
+            if far <= r_in - CIRC_GAP or sc < 0.4:
+                break
+            sc -= 0.005
+        _circled(ch, [('group', inner)])
 
 
 def S_ordinals():
@@ -548,12 +627,13 @@ def S_bullet():
 def S_perthousand():
     p = G['%']
     W = p.body
-    ops = list(p.ops) + [('group', ring(W + 50, 0, W + 50 + 250 + 0.8 * gw('round'), 330, 92 * F.K_, 84 * F.K_, FULL, FULL))]
+    # P1: the third ring is the % ring; P3: it stands 50 u + the stroke's growth over Regular from the second
+    ops = list(p.ops) + [('group', F.pct_ring(W + 50 + 0.8 * 0.90 * GL.DV_C, 0)[0])]
     make('‰', ops, p.lsb, p.rsb)
 
 
 def S_single_guil():
-    l = [(op, transform(c, lambda x, y: (x * 0.5, F.MATH_Y + (y - F.MATH_Y) * 0.62))) for op, c in F._chev(420 + 2 * gw('diag'), 480, 118 * F.K_)]
+    l = F.guil_chev(420 + 2 * gw('diag'))[0]          # P7: the « » chevron
     make('‹', l, 40, 40)
     make('›', F.rot180_ops(l, 105 + gw('diag') / 2, F.MATH_Y), 40, 40)
 

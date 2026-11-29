@@ -751,7 +751,9 @@ def p_backslash():
 
 
 def p_bar():
-    g = _g('|', V - 30, 60, 60); g.add(rect(0, -200, V - 30, CAP + 120)); return _reg(g)
+    # P2 (1.010 stroke QA): the bar weighs 0.70 V in every weight (V - 30 grew 16 % faster than the letters)
+    t = round(0.70 * V)
+    g = _g('|', t, 60, 60); g.add(rect(0, -200, t, CAP + 120)); return _reg(g)
 
 
 def _hbar(ch, W, y=262, t=None, sb=40):
@@ -804,7 +806,8 @@ def p_multiply():
     W = 400
     g = _g('×', W, _math_sb(W), _math_sb(W))          # M1: was 50 / 50 (advance 500)
     L = W * 0.70
-    arm = [('add', rect(W / 2 - L, MATH_Y - MT_ / 2 + 6, W / 2 + L, MATH_Y + MT_ / 2 - 6))]
+    tm = 0.834 * MT_                                 # P2 (1.010 stroke QA): MT_ - 12 grew 10 % faster than the letters
+    arm = [('add', rect(W / 2 - L, MATH_Y - tm / 2, W / 2 + L, MATH_Y + tm / 2))]
     g.ops += rot_ops(arm, _m.pi / 4, W / 2, MATH_Y) + rot_ops(arm, -_m.pi / 4, W / 2, MATH_Y)
     return _reg(g)
 
@@ -837,41 +840,155 @@ def p_greater():
     g.ops += rot180_ops(_chev(W, 480, 118 * K_), W / 2, MATH_Y); return _reg(g)
 
 
+GUIL_T = 177      # P7: the guillemet chevron's stroke before it is scaled (x 0.5, y 0.62); was 118
+
+
+def guil_chev(Wc):
+    """P7 (1.010 stroke QA, designer: 'tăng « » ‹ › lên 0,75 luôn'): one guillemet chevron, its stroke 0.75 of the caps
+    stem (GUIL_T K; at 118 K it measured 0.50). The chevron grows taller by half the arms' growth over Regular, so its
+    open end closes by half of it (at a fixed height Extra Bold's opening shut to 12 u). Returns (ops, dh): dh = how much
+    further the chevron's tip-to-arm run reaches."""
+    t = GUIL_T * K_
+    dt = GUIL_T / 168 * GL.DV_C                      # the arms' growth over Regular
+    H_ = 480 + 1.3 * dt                              # the opening (H_ / 2 - 1.3 t) closes by 0.65 dt, not 1.3 dt
+    ops = [(op, transform(c, lambda x, y: (x * 0.5, MATH_Y + (y - MATH_Y) * 0.62))) for op, c in _chev(Wc, H_, t)]
+    return ops, 0.8 * dt                             # the tip run is 1.6 t before the x 0.5 scale
+
+
+GUIL_GAP = 50     # P7: the white between the two chevrons of « », in every weight (Regular units, R2b)
+
+
+def _guil_pair(Wc):
+    """P7: the two chevrons of « », the second moved out until the least white between them is GUIL_GAP."""
+    one, _ = guil_chev(Wc)
+    pts = [p for _, c in one for p in _path_pts(c)]
+    segs = list(zip(pts, pts[1:] + pts[:1]))
+    def d_seg(p, a, b):
+        ax, ay = b[0] - a[0], b[1] - a[1]; L = ax * ax + ay * ay or 1e-9
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / L))
+        return _m.hypot(p[0] - a[0] - t * ax, p[1] - a[1] - t * ay)
+    def gap(sh):
+        return min(d_seg((x + sh, y), a, b) for x, y in pts for a, b in segs)
+    lo, hi = 0.0, 800.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if gap(mid) < GUIL_GAP else (lo, mid)
+    sh = hi
+    return one + shift_ops(one, sh, 0), sh + Wc * 0.5 + 10      # (ops, body width: was 440 + 1.5 e)
+
+
 def p_guillemotleft():
     e = gw('diag')                                  # R2c
-    W = 440 + 1.5 * e                               # the white between the two chevrons grows with them
+    ops, W = _guil_pair(420 + e)
     g = _g('«', W, 30, 30)
-    one = [(op, transform(c, lambda x, y: (x * 0.5, MATH_Y + (y - MATH_Y) * 0.62))) for op, c in _chev(420 + e, 480, 118 * K_)]
-    g.ops += one + shift_ops(one, 220 + e, 0)
+    g.ops += ops
     return _reg(g)
 
 
 def p_guillemotright():
     e = gw('diag')                                  # R2c
-    W = 440 + 1.5 * e
+    ops, W = _guil_pair(420 + e)
     g = _g('»', W, 30, 30)
-    one = [(op, transform(c, lambda x, y: (x * 0.5, MATH_Y + (y - MATH_Y) * 0.62))) for op, c in _chev(420 + e, 480, 118 * K_)]
-    g.ops += rot180_ops(one + shift_ops(one, 220 + e, 0), W / 2, MATH_Y)
+    g.ops += rot180_ops(ops, W / 2, MATH_Y)
     return _reg(g)
+
+
+PCT_RW, PCT_RH = 270, 340                       # P1: the % ring's outer box in Regular
+
+
+def pct_ring(x0, y0):
+    """P1 (1.010, designer: 'độ dày của các số 0 của ký tự % hơi chưa ổn'): the rings of % and ‰ weigh what the %
+    diagonal weighs (0.8 DIAG: their sides were 92 K = 0.55 V, a quarter lighter than the diagonal beside them); top and
+    bottom are 0.83 of the side, the H / V ratio of 0. The box grows by the stroke's growth over Regular in width and by
+    half of the top's growth in height, so the counter closes by one growth, not two (Extra Bold counter 92 x 166)."""
+    t = 0.8 * DIAG
+    d = 0.8 * 0.90 * GL.DV_C                        # the ring's stroke growth over Regular (DV_C: caps stem growth)
+    rw, rh = PCT_RW + 0.8 * gw('round') + d, PCT_RH + 0.83 * 0.5 * d   # P3: low enough that the two rings barely overlap in height
+    return ring(x0, y0, x0 + rw, y0 + rh, t, 0.83 * t, FULL, FULL), rw, rh
+
+
+PCT_GAP = 60      # P3: least white between a % ring and the diagonal (Regular has 85)
+
+
+def _path_pts(path, n=24):
+    """points along a path of M / L / C ops (outline sampling for clearance rules)."""
+    pts, cur = [], None
+    for op in path:
+        if op[0] in ('M', 'L'):
+            cur = (op[1], op[2]); pts.append(cur)
+        elif op[0] == 'C':
+            p0 = cur; (x1, y1, x2, y2, x3, y3) = op[1:7]
+            for i in range(1, n + 1):
+                t = i / n
+                pts.append(((1 - t) ** 3 * p0[0] + 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3 * x3,
+                            (1 - t) ** 3 * p0[1] + 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t * t * y2 + t ** 3 * y3))
+            cur = (x3, y3)
+    return pts
+
+
+def _pct_parts(W):
+    """the rings' outer boxes and the diagonal's quad of a % of advance-body W. P3: the diagonal's ends stand in from
+    the sides by 100 + the ring's growth over Regular, so it rises steeper as the rings grow (it keeps its slope's
+    distance from the rings without widening the glyph)."""
+    _, rw, rh = pct_ring(0, 0)
+    m = 100 + (rw - PCT_RW)
+    dw = diag_dx(DIAG * 0.8, W - 2 * m, CAP)
+    quad = [(m, 0), (m + dw, 0), (W - m, CAP), (W - m - dw, CAP)]
+    return (0, CAP - rh, rw, CAP), (W - rw, 0, W, rh), quad, dw
+
+
+def _pct_gap(W):
+    up, lo, quad, _ = _pct_parts(W)
+    def d_seg(p, a, b):
+        ax, ay = b[0] - a[0], b[1] - a[1]; L = ax * ax + ay * ay
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / L))
+        return _m.hypot(p[0] - a[0] - t * ax, p[1] - a[1] - t * ay)
+    def inside(p):
+        s = [(b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) for a, b in zip(quad, quad[1:] + quad[:1])]
+        return all(v >= 0 for v in s) or all(v <= 0 for v in s)
+    best = 1e9
+    for box in (up, lo):
+        for p in _path_pts(rrect(*box, FULL)):
+            d = min(d_seg(p, a, b) for a, b in zip(quad, quad[1:] + quad[:1]))
+            best = min(best, -d if inside(p) else d)
+    return best
+
+
+def pct_width():
+    """P3 (1.010, designer: 'bold lên các glyph của symbol phần trăm và ngàn hơn bị dính lại'): % widens until each
+    ring stands PCT_GAP clear of the diagonal (in Bold the rings came within 12 u of it, in Extra Bold they ran into
+    it); Regular, at 85 u, keeps its width."""
+    W = 700 + gw('multi')                           # R2c
+    while _pct_gap(W) < PCT_GAP:                    # only if the steeper diagonal is not enough
+        W += 2
+    return W
 
 
 def p_percent():
-    W = 700 + gw('multi')                           # R2c
+    W = pct_width()
     g = _g('%', W, 26, 26)
-    rw, rh = 250 + 0.8 * gw('round'), 330
-    g.group(ring(0, CAP - rh, rw, CAP, 92 * K_, 84 * K_, FULL, FULL))
-    g.group(ring(W - rw, 0, W, rh, 92 * K_, 84 * K_, FULL, FULL))
-    dw = diag_dx(DIAG * 0.8, W - 200, CAP)
-    g.add(poly([(100, 0), (100 + dw, 0), (W - 100, CAP), (W - 100 - dw, CAP)]))
+    up, rw, rh = pct_ring(0, 0)
+    g.group([(op, transform(c, lambda x, y: (x, y + CAP - rh))) for op, c in up])
+    lo, rw, rh = pct_ring(W - rw, 0)
+    g.group(lo)
+    _, _, quad, dw = _pct_parts(W)
+    g.add(poly(quad))
     return _reg(g)
+
+
+NUM_SLANT = 12.0   # deg, P6
 
 
 def p_numbersign():
     W = 560 + gw('straight')                        # R2c
     g = _g('#', W, 24, 24)
-    s, b = 112 * K_, 104 * K_
-    for x in (120, W - 120 - s):
-        g.add(rect(x, 0, x + s, CAP))
+    s, b = MT_, 110 * K_          # P4 (1.010 stroke QA, designer: '# mảnh hơn † ‡ + − -> chỉnh luôn'): the stems weigh the math
+                                  # stroke (as + and the dagger's stem), the bars the dagger's bar (were 112 K / 104 K: 0.67 V)
+    # P6 (1.010, designer: 'dấu # nên cho nghiêng như đa số các font khác'): the stems lean NUM_SLANT off vertical, keeping
+    # their perpendicular weight and their centres at mid-height where the upright stems stood (the advance is unchanged)
+    dx = CAP * _m.tan(_m.radians(NUM_SLANT)); sw = s / _m.cos(_m.radians(NUM_SLANT))
+    for xc in (120 + s / 2, W - 120 - s / 2):
+        g.add(poly([(xc - dx / 2 - sw / 2, 0), (xc - dx / 2 + sw / 2, 0), (xc + dx / 2 + sw / 2, CAP), (xc + dx / 2 - sw / 2, CAP)]))
     for y in (180, CAP - 180 - b):
         g.add(rect(0, y, W, y + b))
     return _reg(g)
@@ -938,7 +1055,6 @@ def p_ampersand():
     return _reg(g)
 
 
-AT_OPEN = 0.60
 
 
 def p_at():
@@ -948,16 +1064,14 @@ def p_at():
     g = _g('@', W, 30, 30)
     top, bot = CAP + 40, -170
     from lcsym import lcg
-    a = lcg('a@0.72')                           # R0b: the current a (small a: aperture kept, lcsym)
+    a = lcg('a@single')                         # R0b-3: the single-storey a (bowl + stem, as d / q; lcsym)
     s = 0.72
     ox, oy = W / 2 - a.body * 0.72 / 2 - 8, 96
     tf = lambda x, y: (ox + x * s, oy + y * s)
-    ainner = [(op, transform(c, tf)) if op != 'group' else (op, [(o2, transform(c2, tf)) for o2, c2 in c])
-              for op, c in a.ops]
+    _tr = lambda ops: [(op, _tr(c)) if op == 'group' else (op, transform(c, tf)) for op, c in ops]   # nested groups (bowl)
+    ainner = _tr(a.ops)
     yj = oy                                     # the foot sits on the a's baseline
     foot_t = 104 * K_
-    g.group(ring(0, bot, W, top, 132 * K_, 118 * K_, FULL, FULL) +
-            [('sub', rect(W * AT_OPEN, bot - 1, W + 1, yj))])             # open the lower right (R17c, 20/11 'đuôi @ nên vòng qua thêm xíu nữa': 0.52 -> AT_OPEN)
     g.group(ainner)
     sx0 = ox + (a.body - round(0.93 * V)) * s   # a's stem, left edge (F2: v = 0.93 V)
     # foot: stem -> ring. It leaves the stem's RIGHT edge (QA 13:20: started at the left edge it closed the a's
@@ -983,6 +1097,15 @@ def p_at():
             cur = nxt
         return max(xs) if xs else W
     x_end = min(W, _x_at(rrect(0, bot, W, top, FULL), yj + foot_t))
+    # R17d (1.010, designer: 'đuôi @ nên dài sát mép phải', then 'đuôi @ bị dính vào thân rồi'): the ring's tail runs
+    # round the bottom toward the right side and ends in a vertical cut where the ring's INNER edge - the tail's highest
+    # point at the cut - stands one foot stroke under the foot; the ring's right side is cut level with the foot's
+    # underside. The whole tail end stays a stroke clear below the body in every weight (a level cut under the foot left
+    # the tail's end tucked right under the body; the old vertical cut stood at 0.60 of the width)
+    sx, sy = 132 * K_, 118 * K_
+    x_cut = _x_at(rrect(sx, bot + sy, W - sx, top - sy, FULL), yj - foot_t)
+    g.ops.insert(0, ('group', ring(0, bot, W, top, sx, sy, FULL, FULL) +
+                     [('sub', rect(x_cut, bot - 1, W + 1, yj))]))
     g.add(rect(sx0 + round(0.93 * V) * s / 2, yj, x_end, yj + foot_t))
     return _reg(g)
 
