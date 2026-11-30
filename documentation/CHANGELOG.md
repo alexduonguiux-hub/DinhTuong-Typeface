@@ -1,10 +1,10 @@
 # Changelog
 
-## 1.010 (2026-11-29)
+## 1.010 (2026-11-30)
 Heavier weights keep Regular's proportions; the ẞ folds deeper; the symbols are rebuilt; B and 8 stand on their larger
-lower bowls. (Revised 2026-11-24 and 2026-11-29: the first 1.010 build of 2026-11-23 took half the width growth; the
-release of 2026-11-29 08:23 had no B / 8 / 2 / ẞ-fold changes, and the 10:04 release kept ẞ's heavy diagonal; both were
-first built as 1.011 and folded in here.)
+lower bowls; figures kern evenly. (Revised 2026-11-24, 2026-11-29 and 2026-11-30: the first 1.010 build of 2026-11-23 took half the width growth; the
+release of 2026-11-29 08:23 had no B / 8 / 2 / ẞ-fold changes, the 10:04 release kept ẞ's heavy diagonal, and the 15:54 release
+the figures' class kerning (and the R16g build of 2026-11-30 kerned each weight on its own); each was first built as 1.011 and folded in here.)
 
 ### Widths
 - **W2 / W3 / W4** ('Khi bold lên các chữ hoa bị rộng ra quá nhiều làm hư form chữ', 'các chữ thường bold cũng hơi
@@ -38,6 +38,27 @@ first built as 1.011 and folded in here.)
   as drawn (its centre line from xj + dw/2 at ym to xt - dw/2 at the top), so its perpendicular weight is DIAG. Solved
   over xt - xj and top - yj it came out about 30 % heavier, more so once L-ẞ-b made it steeper: 115 / 137 / 175 / 195
   -> 88 / 103 / 130 / 145 (V and A: 90 / 103 / 131 / 147).
+
+### Kerning
+- **R16g** ('Kiêm tra lại kerning các cặp số' -> 'Cân đều'): figures are spaced (R16), not kerned by the letters'
+  class kerning, which opened every pair before 3 and 5 by +25..+40 in Bold / Extra Bold (93 33 43 25: 1.32-1.39 x the
+  0|0 white). Measured unkerned (S1c white: each side's profile clamped 0.12 cap from its own extreme, over the cap
+  band), R16's spacing holds 80 % of the 100 figure pairs within +-10 % of their median. Only pairs looser than the
+  median by more than 8 % - with 1 or 7, 74, 67 - close to it, nearest 5, ink kept 40 u apart (-5..-25). Round pairs
+  (00 10 18) measure under the median but read even (as S1c's round offsets say) and are not opened. Every figure pair
+  has an exception, 0 included, so no class pair applies between figures. Replaces R16b's fixed 67 / 76 values (set on
+  the 1.008 widths, they left 67 at 0.96 x 00 against 69 at 1.13). Figure pairs now 0.90-1.07 x the median (10th-90th
+  percentile); 71 / 77 stay 15-21 % loose in Bold / Extra Bold, held by the 40 u ink gap.
+- **R16g-c** (on the R16g proof: 'Kerning 24 hơi xa', '74 nữa', '74 cần gần hơn', '94 luôn', '67 nữa', '76', '69 hơi xa';
+  '87 không sao'): the 0.12 cap depth does not see the deep wedge beside 4's open diagonal side or under 7's bar (24:
+  1.06 x the median, its ink 182 u apart in Regular), as S1e found for r. The pairs the designer reads as apart -
+  24 74 94 67 76 69 - are measured deep (0.30 cap, S1e's depth) and close to the deep median of the figure pairs, ink
+  still >= 40 u. A deep measure for every pair (tried) also closed pairs the designer reads as even (87 at 1.23 x the
+  deep median), so it is kept to these pairs.
+- **R16g-d** ('kerning số giữa regular và bold không đều. bản bold kerning chuẩn hơn' -> 'làm theo bold'): the figure
+  kerning is solved once, in Bold, and Regular, Medium and Extra Bold take Bold's value for each pair
+  (out/r16g_bold.json; generate.sh builds Bold first), each weight still keeping its ink 40 u apart. Every weight:
+  24 -50, 74 -80, 94 -40, 67 -105, 69 -60, 76 -20, 87 -15, 41 -20, 93 / 33 / 43 / 25 0 (71 +5 in Extra Bold only).
 
 ### Symbols
 - **@ (R0b-3**, 'ký tự @ không nên dùng chữ a có râu móc'): the a inside is the single-storey a (bowl + stem, built as
