@@ -1,17 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="arrowup" format="2">
-  <advance width="480"/>
+  <advance width="587"/>
   <unicode hex="2191"/>
   <outline>
     <contour>
-      <point x="320" y="638" type="line"/>
-      <point x="160" y="638" type="line"/>
-      <point x="40" y="438" type="line"/>
-      <point x="181" y="438" type="line"/>
-      <point x="181" y="22" type="line"/>
-      <point x="299" y="22" type="line"/>
-      <point x="299" y="438" type="line"/>
-      <point x="440" y="438" type="line"/>
+      <point x="234" y="22" type="line"/>
+      <point x="353" y="22" type="line"/>
+      <point x="353" y="470" type="line"/>
+      <point x="463" y="360" type="line"/>
+      <point x="547" y="444" type="line"/>
+      <point x="353" y="638" type="line"/>
+      <point x="234" y="638" type="line"/>
+      <point x="40" y="444" type="line"/>
+      <point x="124" y="360" type="line"/>
+      <point x="234" y="470" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1113,16 +1113,26 @@ def p_at():
 
 
 # A1-arrows (1.011, designer: 'Lỗi underline sympol bị gãy khi đứng chung với chữ' - the font had no arrows, so → came
-# from a fallback font with its own underline): ← ↑ → ↓ ↖ ↗ ↘ ↙ built as the math signs are. The shaft weighs the math
-# stroke MT_ (as + −) on MATH_Y; the head is the < chevron with 45° arms of the same weight (their vertical cut 1.3 t,
-# so t = MT_ / 0.92); the vertical and diagonal arrows are the horizontal one turned, so all eight are one drawing.
-ARROW_L, ARROW_H = 600, 400          # length, head height (Regular units; the length grows with the straight class)
+# from a fallback font with its own underline): ← ↑ → ↓ ↖ ↗ ↘ ↙. A1-arrows-c (designer's drawing, 'update lại'): the head
+# is two straight bars, open, at 45°, each the shaft's weight (the math stroke MT_, as + −) with a square end; the head
+# is cut VERTICALLY at the tip, the cut as tall as the shaft, and the arms' outer edges run from its two corners. Each
+# outer edge runs back ARROW_HEAD of the length, so the head stands t + 2 ARROW_HEAD L tall (0.75 L, the drawing). Built
+# as →; the other seven are it turned.
+ARROW_L, ARROW_HEAD = 600, 0.315          # length (Regular units; grows with the straight class), outer-edge run / length
 
 
-def _arrow_left():
+def _arrow_right():
     L = ARROW_L + gw('straight')
-    t = MT_ / 0.92
-    ops = _chev(ARROW_H / 2, ARROW_H, t) + [('add', rect(t, MATH_Y - MT_ / 2, L, MATH_Y + MT_ / 2))]
+    t = MT_
+    r = _m.sqrt(0.5)
+    run = ARROW_HEAD * L
+    ops = [('add', rect(0, MATH_Y - t / 2, L, MATH_Y + t / 2))]
+    for sy in (1, -1):
+        e0 = (L, MATH_Y + sy * t / 2)                         # a corner of the vertical cut at the tip
+        e1 = (L - run, e0[1] + sy * run)                      # the outer edge's far end
+        i1 = (e1[0] - t * r, e1[1] - sy * t * r)              # the square end, t across, perpendicular to the arm
+        pc = (L + t / 2 - 2 * t * r, MATH_Y)                  # the inner edge reaches the axis here (inside the shaft)
+        ops.append(('add', poly([e0, e1, i1, pc, (L, MATH_Y)])))
     return ops, L
 
 
@@ -1140,8 +1150,8 @@ def _ops_bounds(ops):
 
 
 def p_arrows():
-    base, L = _arrow_left()
-    for ch, deg in (('←', 0), ('↖', -45), ('↑', -90), ('↗', -135), ('→', 180), ('↘', 135), ('↓', 90), ('↙', 45)):
+    base, L = _arrow_right()
+    for ch, deg in (('→', 0), ('↗', 45), ('↑', 90), ('↖', 135), ('←', 180), ('↙', -135), ('↓', -90), ('↘', -45)):
         ops = rot_ops(base, _m.radians(deg), L / 2, MATH_Y) if deg else list(base)
         b = _ops_bounds(ops)
         ops = shift_ops(ops, -b[0], 0)
