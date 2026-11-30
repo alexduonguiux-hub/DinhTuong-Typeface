@@ -1112,13 +1112,51 @@ def p_at():
     return _reg(g)
 
 
+# A1-arrows (1.011, designer: 'Lỗi underline sympol bị gãy khi đứng chung với chữ' - the font had no arrows, so → came
+# from a fallback font with its own underline): ← ↑ → ↓ ↖ ↗ ↘ ↙ built as the math signs are. The shaft weighs the math
+# stroke MT_ (as + −) on MATH_Y; the head is the < chevron with 45° arms of the same weight (their vertical cut 1.3 t,
+# so t = MT_ / 0.92); the vertical and diagonal arrows are the horizontal one turned, so all eight are one drawing.
+ARROW_L, ARROW_H = 600, 400          # length, head height (Regular units; the length grows with the straight class)
+
+
+def _arrow_left():
+    L = ARROW_L + gw('straight')
+    t = MT_ / 0.92
+    ops = _chev(ARROW_H / 2, ARROW_H, t) + [('add', rect(t, MATH_Y - MT_ / 2, L, MATH_Y + MT_ / 2))]
+    return ops, L
+
+
+def _ops_bounds(ops):
+    xs, ys = [], []
+    for op, c in ops:
+        if op == 'group':
+            b = _ops_bounds(c); xs += [b[0], b[2]]; ys += [b[1], b[3]]; continue
+        for sg in c:
+            if sg[0] == 'Z':
+                continue
+            v = sg[1:]
+            xs += v[0::2]; ys += v[1::2]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def p_arrows():
+    base, L = _arrow_left()
+    for ch, deg in (('←', 0), ('↖', -45), ('↑', -90), ('↗', -135), ('→', 180), ('↘', 135), ('↓', 90), ('↙', 45)):
+        ops = rot_ops(base, _m.radians(deg), L / 2, MATH_Y) if deg else list(base)
+        b = _ops_bounds(ops)
+        ops = shift_ops(ops, -b[0], 0)
+        g = _g(ch, b[2] - b[0], 40, 40)
+        g.ops = ops
+        _reg(g)
+
+
 FIG_FUNCS = [fig0, fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9,
              p_period, p_comma, p_colon, p_semicolon, p_ellipsis, p_middot, p_exclam, p_question,
              p_quotesingle, p_quotedbl, p_quoteleft, p_quoteright, p_quotedblleft, p_quotedblright,
              p_parenleft, p_parenright, p_bracketleft, p_bracketright, p_braceleft, p_braceright, p_slash, p_backslash, p_bar,
              p_endash, p_emdash, p_underscore, p_plus, p_minus, p_equal, p_multiply, p_divide,
              p_less, p_greater, p_guillemotleft, p_guillemotright, p_percent, p_numbersign,
-             p_asterisk, p_degree, p_dollar, p_dong, p_ampersand, p_at]
+             p_asterisk, p_degree, p_dollar, p_dong, p_ampersand, p_at, p_arrows]
 
 
 def build_figs():

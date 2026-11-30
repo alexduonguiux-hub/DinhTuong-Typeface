@@ -133,7 +133,11 @@ def build(kern_file=None):
                 ySubscriptXSize=650, ySubscriptYSize=600, ySubscriptYOffset=75,
                 ySuperscriptXSize=650, ySuperscriptYSize=600, ySuperscriptYOffset=350,
                 yStrikeoutSize=70, yStrikeoutPosition=300, version=4)
-    fb.setupPost(italicAngle=-FM.ANGLE if italic else 0, underlinePosition=-130, underlineThickness=70,
+    # U1 (1.011, 'underline ... bị gãy'): the underline weighs half the caps stem in every weight (it was 50 u in all four
+    # final fonts - ufo2ft's default - so Bold / Extra Bold underlined text with a Regular-weight rule); its top stays
+    # where it was, 75 u under the baseline
+    _V = __import__('glyphs_c').V
+    fb.setupPost(italicAngle=-FM.ANGLE if italic else 0, underlinePosition=-75, underlineThickness=round(0.5 * _V),
                  isFixedPitch=0)
     nm = {'copyright': '© 2026 ĐIZAI studio (dizai.studio)',
           'familyName': fam1, 'styleName': sub2,
