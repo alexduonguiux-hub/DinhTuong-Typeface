@@ -1108,7 +1108,7 @@ def p_at():
     x_cut = _x_at(rrect(sx, bot + sy, W - sx, top - sy, FULL), yj - foot_t)
     g.ops.insert(0, ('group', ring(0, bot, W, top, sx, sy, FULL, FULL) +
                      [('sub', rect(x_cut, bot - 1, W + 1, yj))]))
-    # R17e (1.012, designer: 'góc này của @ có vẻ bị lỗi'): the ring's right side stays straight down to the foot's
+    # R17e (1.011, designer: 'góc này của @ có vẻ bị lỗi'): the ring's right side stays straight down to the foot's
     # underside. The rounded rectangle starts turning in above the foot, so the outer edge stepped 3 u in to the foot's
     # end and the inner edge met the foot's top through a small round nub (a tangent break on both edges). The side is
     # filled straight - outer edge at W, inner edge at W - sx - from where both run straight down to the foot, and the
