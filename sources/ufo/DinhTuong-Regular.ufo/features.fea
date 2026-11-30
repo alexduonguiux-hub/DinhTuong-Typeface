@@ -15878,6 +15878,8 @@ feature liga {
   sub f t by f_t;
   sub t f by t_f;
   sub f f by f_f;
+  sub hyphen greater by arrowright;
+  sub less hyphen by arrowleft;
 } liga;
 
 table GDEF {
@@ -15885,6 +15887,8 @@ table GDEF {
   LigatureCaretByPos f_t 282;
   LigatureCaretByPos t_f 292;
   LigatureCaretByPos f_f 282;
+  LigatureCaretByPos arrowright 340;
+  LigatureCaretByPos arrowleft 340;
 } GDEF;
 
 feature case {

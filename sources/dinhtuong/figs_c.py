@@ -1112,7 +1112,7 @@ def p_at():
     return _reg(g)
 
 
-# A1-arrows (1.010, designer: 'Lỗi underline sympol bị gãy khi đứng chung với chữ' - the font had no arrows, so → came
+# A1-arrows (1.011, designer: 'Lỗi underline sympol bị gãy khi đứng chung với chữ' - the font had no arrows, so → came
 # from a fallback font with its own underline): ← ↑ → ↓ ↖ ↗ ↘ ↙. A1-arrows-c (designer's drawing, 'update lại'): the head
 # is two straight bars, open, at 45°, each the shaft's weight (the math stroke MT_, as + −) with a square end; the head
 # is cut VERTICALLY at the tip, the cut as tall as the shaft, and the arms' outer edges run from its two corners. Each
