@@ -352,7 +352,7 @@ for a in G:
         r16d += 1
 print('R16d base pairs', len(K16D), 'exceptions', r16d)
 K['exceptions'].update(R16E_SET)   # R16e last: the 1.007 values already had R16d in them
-# R16g (1.011, designer: 'Kiêm tra lại kerning các cặp số' -> 'Cân đều'): figures are SPACED (R16), not kerned by the
+# R16g (1.010, designer: 'Kiêm tra lại kerning các cặp số' -> 'Cân đều'): figures are SPACED (R16), not kerned by the
 # letters' class kerning, which opened x3 / x5 by +25..+40 in Bold / Extra Bold (93 33 43: 1.32-1.39 x the 0|0 white).
 # Measured unkerned, R16's spacing holds 80 % of the 100 figure pairs within +-10 % of their median S1c white (each
 # side's profile clamped 0.12 cap from its own extreme, over the cap band). Only the pairs left loose by an open side
