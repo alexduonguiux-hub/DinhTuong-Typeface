@@ -1112,13 +1112,61 @@ def p_at():
     return _reg(g)
 
 
+# A1-arrows (1.011, designer: 'Lỗi underline sympol bị gãy khi đứng chung với chữ' - the font had no arrows, so → came
+# from a fallback font with its own underline): ← ↑ → ↓ ↖ ↗ ↘ ↙. A1-arrows-c (designer's drawing, 'update lại'): the head
+# is two straight bars, open, at 45°, each the shaft's weight (the math stroke MT_, as + −) with a square end; the head
+# is cut VERTICALLY at the tip, the cut as tall as the shaft, and the arms' outer edges run from its two corners. Each
+# outer edge runs back ARROW_HEAD of the length, so the head stands t + 2 ARROW_HEAD L tall (0.75 L, the drawing). Built
+# as →; the other seven are it turned.
+ARROW_L, ARROW_HEAD = 600, 0.315          # length (Regular units; grows with the straight class), outer-edge run / length
+
+
+def _arrow_right():
+    L = ARROW_L + gw('straight')
+    t = MT_
+    r = _m.sqrt(0.5)
+    run = ARROW_HEAD * L
+    ops = [('add', rect(0, MATH_Y - t / 2, L, MATH_Y + t / 2))]
+    for sy in (1, -1):
+        e0 = (L, MATH_Y + sy * t / 2)                         # a corner of the vertical cut at the tip
+        e1 = (L - run, e0[1] + sy * run)                      # the outer edge's far end
+        i1 = (e1[0] - t * r, e1[1] - sy * t * r)              # the square end, t across, perpendicular to the arm
+        pc = (L + t / 2 - 2 * t * r, MATH_Y)                  # the inner edge reaches the axis here (inside the shaft)
+        ops.append(('add', poly([e0, e1, i1, pc, (L, MATH_Y)])))
+    return ops, L
+
+
+def _ops_bounds(ops):
+    xs, ys = [], []
+    for op, c in ops:
+        if op == 'group':
+            b = _ops_bounds(c); xs += [b[0], b[2]]; ys += [b[1], b[3]]; continue
+        for sg in c:
+            if sg[0] == 'Z':
+                continue
+            v = sg[1:]
+            xs += v[0::2]; ys += v[1::2]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def p_arrows():
+    base, L = _arrow_right()
+    for ch, deg in (('→', 0), ('↗', 45), ('↑', 90), ('↖', 135), ('←', 180), ('↙', -135), ('↓', -90), ('↘', -45)):
+        ops = rot_ops(base, _m.radians(deg), L / 2, MATH_Y) if deg else list(base)
+        b = _ops_bounds(ops)
+        ops = shift_ops(ops, -b[0], 0)
+        g = _g(ch, b[2] - b[0], 40, 40)
+        g.ops = ops
+        _reg(g)
+
+
 FIG_FUNCS = [fig0, fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9,
              p_period, p_comma, p_colon, p_semicolon, p_ellipsis, p_middot, p_exclam, p_question,
              p_quotesingle, p_quotedbl, p_quoteleft, p_quoteright, p_quotedblleft, p_quotedblright,
              p_parenleft, p_parenright, p_bracketleft, p_bracketright, p_braceleft, p_braceright, p_slash, p_backslash, p_bar,
              p_endash, p_emdash, p_underscore, p_plus, p_minus, p_equal, p_multiply, p_divide,
              p_less, p_greater, p_guillemotleft, p_guillemotright, p_percent, p_numbersign,
-             p_asterisk, p_degree, p_dollar, p_dong, p_ampersand, p_at]
+             p_asterisk, p_degree, p_dollar, p_dong, p_ampersand, p_at, p_arrows]
 
 
 def build_figs():

@@ -28,6 +28,9 @@ LIGS = [('t', 't', 't_t'), ('f', 't', 'f_t'), ('t', 'f', 't_f'), ('f', 'f', 'f_f
 FLARE = 42.0         # the flared length of a free bar end (R4b), cut back where two bars meet
 
 
+ARROW_LIGS = [('hyphen', 'greater', 'arrowright'), ('less', 'hyphen', 'arrowleft')]   # L2
+
+
 def _flat(glyph):
     """the glyph's contours as polylines (curves sampled)"""
     rec = RecordingPen(); glyph.draw(rec)
@@ -143,15 +146,20 @@ def features(font):
                 out.append(f'{ind}{L} {R} {val};'); added += 1
     fea = '\n'.join(out).rstrip('\n') + '\n'
     subs = '\n'.join(f'  sub {a} {b} by {n};' for a, b, n in LIGS)
+    # L2 (1.011, designer: 'sao gõ -> không tự ra mũi tên' -> 'Tự động luôn'): -> and <- set as the font's → and ← (on by
+    # default, with the other standard ligatures; turning ligatures off keeps the two characters)
+    subs += ''.join(f'\n  sub {a} {b} by {n};' for a, b, n in ARROW_LIGS if n in font)
     fea += f'\nfeature liga {{\n{subs}\n}} liga;\n'
     font.features.text = fea
-    print(f'  liga: {len(LIGS)} ligatures, {added} kerning pairs copied')
+    print(f'  liga: {len(LIGS)} ligatures + {sum(n in font for _, _, n in ARROW_LIGS)} arrow ligatures, {added} kerning pairs copied')
 
 
 def carets(font):
     """GDEF ligature carets: the caret between the two letters stands where the first one ends (its advance)"""
     fea = re.sub(r'\ntable GDEF \{.*?\} GDEF;\n', '\n', font.features.text, flags=re.S)
     lines = '\n'.join(f'  LigatureCaretByPos {n} {font[a].width:g};' for a, b, n in LIGS)
+    # L2: the arrow ligatures' caret stands halfway along the arrow (between its two characters)
+    lines += ''.join(f'\n  LigatureCaretByPos {n} {round(font[n].width / 2)};' for _, _, n in ARROW_LIGS if n in font)
     font.features.text = fea.rstrip('\n') + f'\n\ntable GDEF {{\n{lines}\n}} GDEF;\n'
 
 

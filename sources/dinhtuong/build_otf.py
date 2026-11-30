@@ -133,7 +133,11 @@ def build(kern_file=None):
                 ySubscriptXSize=650, ySubscriptYSize=600, ySubscriptYOffset=75,
                 ySuperscriptXSize=650, ySuperscriptYSize=600, ySuperscriptYOffset=350,
                 yStrikeoutSize=70, yStrikeoutPosition=300, version=4)
-    fb.setupPost(italicAngle=-FM.ANGLE if italic else 0, underlinePosition=-130, underlineThickness=70,
+    # U1 (1.011, 'underline ... bị gãy'): one underline for the family, 60 u (about half the stem between Medium and Bold;
+    # ufo2ft's default 50 u was light under Bold / Extra Bold); Google Fonts and the universal profile require the same
+    # post.underlineThickness in every font of a family (a per-weight rule failed opentype/family/underline_thickness).
+    # Its top stays 75 u under the baseline.
+    fb.setupPost(italicAngle=-FM.ANGLE if italic else 0, underlinePosition=-75, underlineThickness=60,
                  isFixedPitch=0)
     nm = {'copyright': '© 2026 ĐIZAI studio (dizai.studio)',
           'familyName': fam1, 'styleName': sub2,

@@ -233,6 +233,14 @@
       <string>dotaccent</string>
       <string>ogonek</string>
       <string>hungarumlaut</string>
+      <string>arrowleft</string>
+      <string>arrowup</string>
+      <string>arrowright</string>
+      <string>arrowdown</string>
+      <string>uni2196</string>
+      <string>uni2197</string>
+      <string>uni2198</string>
+      <string>uni2199</string>
       <string>uni1EA2</string>
       <string>uni1EA0</string>
       <string>uni1EAE</string>

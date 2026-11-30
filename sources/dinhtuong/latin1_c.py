@@ -677,6 +677,7 @@ def charset():
     cs += list('ĆĈĔĜĞĤĬĴĹŃŎŔŚŜŬŴŶŹ')          # F15: the caps of the Latin-extended lowercase already in the font
     cs += ['\u202f', '\u2009']               # F16: French narrow no-break space, thin space (0.65 word space)
     cs += list('ĀĄĊČĎĒĖĘĚĠĢĦĪĮİĶĻĽŁŅŇŐŘŞŤŪŮŰŲŻȘȚẀẂẄẞ˘˙˛˝')   # GF Latin Core (28/10)
+    cs += list('←↑→↓↖↗↘↙')                    # A1-arrows (1.011): arrows, so → no longer falls back to another font
     vn = []
     for b in 'aăâeêioôơuưy':
         for t in ['', '́', '̀', '̉', '̃', '̣']:

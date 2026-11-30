@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.011 (2026-11-30)
+Arrows join the font; -> and <- set as arrows; one heavier underline for the family. Version raised so that installed
+1.010 fonts are replaced, not kept from the system's font cache.
+
+### Symbols
+- **Arrows (A1-arrows**, 'Lỗi underline sympol bị gãy khi đứng chung với chữ'; drawn after the designer's sketch): the
+  font had no arrows, so → fell back to another font and the underline broke where that font took over. ← ↑ → ↓ ↖ ↗ ↘ ↙
+  are now in the font: the shaft weighs the math stroke (as + -) on the math axis; the head is two open bars at 45°, the
+  shaft's weight, with square ends, cut vertically at the tip as tall as the shaft; each outer edge runs back 0.315 of
+  the 600 u length (head 0.75 of it). The other seven are the → turned.
+- **-> and <- (L2**, 'sao gõ -> không tự ra mũi tên' -> 'Tự động luôn'): set as → and ← by the standard ligatures (liga,
+  on by default); turning ligatures off keeps the two characters.
+
+### Metrics
+- **Underline (U1):** 60 u in every weight (it was ufo2ft's default 50 u, light under Bold / Extra Bold); its top stays
+  75 u under the baseline. One value for the family: Google Fonts and the universal profile require the same underline
+  thickness in every font of a family (a per-weight 49 / 57 / 72 / 80 u, tried, failed opentype/family/
+  underline_thickness). Written by the generators (post) and carried into the UFO masters.
+
+### QA
+Font Bakery PASS (no new results); variable font = static fonts at all four masters; no area shrink or uneven step from
+400 to 800; no level points off the guidelines; build = reference in all four weights.
+
 ## 1.010 (2026-11-30)
 Heavier weights keep Regular's proportions; the ẞ folds deeper; the symbols are rebuilt; B and 8 stand on their larger
 lower bowls; figures kern evenly. (Revised 2026-11-24, 2026-11-29 and 2026-11-30: the first 1.010 build of 2026-11-23 took half the width growth; the
