@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.011 (2026-11-30)
+Figures kern evenly with figures.
+
+### Kerning
+- **R16g** ('Kiêm tra lại kerning các cặp số' -> 'Cân đều'): figures are spaced (R16), not kerned by the letters'
+  class kerning, which opened every pair before 3 and 5 by +25..+40 in Bold / Extra Bold (93 33 43 25: 1.32-1.39 x the
+  0|0 white). Measured unkerned (S1c white: each side's profile clamped 0.12 cap from its own extreme, over the cap
+  band), R16's spacing holds 80 % of the 100 figure pairs within +-10 % of their median. Only pairs looser than the
+  median by more than 8 % - with 1 or 7, 74, 67 - close to it, nearest 5, ink kept 40 u apart (-5..-25). Round pairs
+  (00 10 18) measure under the median but read even (as S1c's round offsets say) and are not opened. Every figure pair
+  has an exception, 0 included, so no class pair applies between figures. Replaces R16b's fixed 67 / 76 values (set on
+  the 1.008 widths, they left 67 at 0.96 x 00 against 69 at 1.13). Figure pairs now 0.90-1.07 x the median (10th-90th
+  percentile); 71 / 77 stay 15-21 % loose in Bold / Extra Bold, held by the 40 u ink gap.
+
+### QA
+Font Bakery PASS (no new results); variable font = static fonts at all four masters (kerning included); no area shrink
+or uneven step from 400 to 800; no level points off the guidelines; build = reference in all four weights.
+
 ## 1.010 (2026-11-29)
 Heavier weights keep Regular's proportions; the ẞ folds deeper; the symbols are rebuilt; B and 8 stand on their larger
 lower bowls. (Revised 2026-11-24 and 2026-11-29: the first 1.010 build of 2026-11-23 took half the width growth; the

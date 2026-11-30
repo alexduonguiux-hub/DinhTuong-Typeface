@@ -280,7 +280,7 @@ for n in NEWK:
             added += 1
 # R16b (31/10 'kerning số cặp 6 và 7 cần chỉnh lại cho gần hơn' -> 'nên làm tương đương 6 và 9'): the white of 67 equals
 # that of 69, and 76 equals 96 (S1c white, profiles clamped 0.12 cap), nearest 5; ink gap kept >= 26
-K['exceptions'].update({'67': {'regular': -50, 'medium': -45, 'bold': -40, 'extrabold': -35}[W8], '76': {'regular': -40, 'medium': -35, 'bold': -35, 'extrabold': -30}[W8]})
+# (superseded by R16g, which kerns every figure pair against 0|0)
 # R16c (31/10 'kerning chữ K và A nên gần lại' -> 'Regular 40, Bold 44'): capitals whose diagonals meet at one point
 # (K A, X A, A X, A A, R A, R X, K V..Y, V W X Y with each other) were held open by the 26 floor (kern +5..+25) though the
 # white opens into a V right above the contact. For these the feet / arm tips OVERLAP by R16C_OV (Regular 40, Medium 42,
@@ -352,6 +352,39 @@ for a in G:
         r16d += 1
 print('R16d base pairs', len(K16D), 'exceptions', r16d)
 K['exceptions'].update(R16E_SET)   # R16e last: the 1.007 values already had R16d in them
+# R16g (1.011, designer: 'Kiêm tra lại kerning các cặp số' -> 'Cân đều'): figures are SPACED (R16), not kerned by the
+# letters' class kerning, which opened x3 / x5 by +25..+40 in Bold / Extra Bold (93 33 43: 1.32-1.39 x the 0|0 white).
+# Measured unkerned, R16's spacing holds 80 % of the 100 figure pairs within +-10 % of their median S1c white (each
+# side's profile clamped 0.12 cap from its own extreme, over the cap band). Only the pairs left loose by an open side
+# - with 1 or 7, 74, 67 (11-20 % over) - are kerned: a pair over the median by more than R16G_TOL closes to the median,
+# nearest 5, its ink kept R16G_MIN apart. Round pairs (00 10 18) measure under the median but read even, as S1c's
+# round offsets say: they are not opened. Every figure pair gets an exception, 0 included, so no class pair applies
+# between figures. Replaces R16b's fixed 67 / 76 values (set on the 1.008 widths).
+import numpy as _np16
+from geo import CAP
+_sl16, _D16 = kern.band_rows(0, CAP), 0.12 * CAP
+R16G_TOL, R16G_MIN = 0.08, 40
+def _white16(a, b):
+    lA, rA, aA = kern.mask(G[a]); lB, rB, aB = kern.mask(G[b])
+    ra, lb = rA[_sl16], lB[_sl16]
+    ra = _np16.where(_np16.isnan(ra), -1e9, ra); lb = _np16.where(_np16.isnan(lb), 1e9, lb)
+    ra = _np16.maximum(ra, _np16.nanmax(rA[_sl16]) - _D16); lb = _np16.minimum(lb, _np16.nanmin(lB[_sl16]) + _D16)
+    return float(_np16.mean(aA - ra + lb))
+FIG16 = [d for d in '0123456789' if d in G]
+_w16 = {a + b: _white16(a, b) for a in FIG16 for b in FIG16}
+_med16 = float(_np16.median(list(_w16.values())))
+r16g = {}
+for p16, w16 in _w16.items():
+    k = 0
+    if w16 > _med16 * (1 + R16G_TOL):
+        k = -int(round((w16 - _med16) / 5.0)) * 5
+        gap = kern.raw_gap(G[p16[0]], G[p16[1]], -400, 1240, k)
+        if gap < R16G_MIN:
+            k = min(0, k + int(math.ceil((R16G_MIN - gap) / 5.0)) * 5)
+    K['exceptions'][p16] = k
+    r16g[p16] = k
+print('R16g figure pairs: median white', round(_med16), 'kerned', {p: v for p, v in r16g.items() if v})
+
 # R16f (20/11 'chỉnh kerning các cặp r luôn'): after the lighter Bold (W1-q) the r's arm came 1-3 u inside the 26 u
 # guard (rc r3 23, rz rS 24 against the final outlines). Last, every pair after r / ŕ ř ŗ is held R16F_MIN apart
 # (the guard plus the 3 u the final outlines lose against the build's profiles), nearest 5 up; only ever opens.
