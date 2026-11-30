@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.011 (2026-11-30)
-Arrows join the font; -> and <- set as arrows; one heavier underline for the family. Version raised so that installed
+Arrows join the font; -> and <- set as arrows; one heavier underline for the family; @ joins its tail cleanly. Version raised so that installed
 1.010 fonts are replaced, not kept from the system's font cache.
 
 ### Symbols
@@ -12,6 +12,10 @@ Arrows join the font; -> and <- set as arrows; one heavier underline for the fam
   the 600 u length (head 0.75 of it). The other seven are the → turned.
 - **-> and <- (L2**, 'sao gõ -> không tự ra mũi tên' -> 'Tự động luôn'): set as → and ← by the standard ligatures (liga,
   on by default); turning ligatures off keeps the two characters.
+- **@ (R17e**, 'góc này của @ có vẻ bị lỗi'): the ring's right side runs straight down to the foot's underside. The
+  rounded ring had started to turn in just above the foot, leaving a 3 u step on the outer edge where the foot ended
+  and a small round nub on the inner edge (sharpest in Regular and Medium); the outer edge is now filled out straight
+  and the inner edge trimmed square.
 
 ### Metrics
 - **Underline (U1):** 60 u in every weight (it was ufo2ft's default 50 u, light under Bold / Extra Bold); its top stays

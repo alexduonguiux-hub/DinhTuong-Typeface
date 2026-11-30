@@ -1108,6 +1108,19 @@ def p_at():
     x_cut = _x_at(rrect(sx, bot + sy, W - sx, top - sy, FULL), yj - foot_t)
     g.ops.insert(0, ('group', ring(0, bot, W, top, sx, sy, FULL, FULL) +
                      [('sub', rect(x_cut, bot - 1, W + 1, yj))]))
+    # R17e (1.011, designer: 'góc này của @ có vẻ bị lỗi'): the ring's right side stays straight down to the foot's
+    # underside. The rounded rectangle starts turning in above the foot, so the outer edge stepped 3 u in to the foot's
+    # end and the inner edge met the foot's top through a small round nub (a tangent break on both edges). The side is
+    # filled straight - outer edge at W, inner edge at W - sx - from where both run straight down to the foot, and the
+    # foot ends at W.
+    outer, inner = rrect(0, bot, W, top, FULL), rrect(sx, bot + sy, W - sx, top - sy, FULL)
+    y_str = yj
+    while y_str < top and (_x_at(outer, y_str) < W - 0.01 or _x_at(inner, y_str) < W - sx - 0.01):
+        y_str += 1
+    g.add(rect(W - sx, yj, W, y_str + 1))            # outer edge: fill the ring's turn-in out to W
+    # inner edge: the ring turns IN (into the counter) above the foot, so it is trimmed back to W - sx
+    g.ops[0][1].append(('sub', rect(_x_at(inner, yj + foot_t) - 2, yj + foot_t, W - sx, y_str + 1)))
+    x_end = W
     g.add(rect(sx0 + round(0.93 * V) * s / 2, yj, x_end, yj + foot_t))
     return _reg(g)
 

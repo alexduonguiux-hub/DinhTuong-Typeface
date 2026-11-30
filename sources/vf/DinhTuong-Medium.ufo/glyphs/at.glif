@@ -4,11 +4,7 @@
   <unicode hex="0040"/>
   <outline>
     <contour>
-      <point x="830" y="96" type="line"/>
-      <point x="830" y="166" type="line"/>
-      <point x="830" y="188"/>
-      <point x="835" y="210"/>
-      <point x="835" y="233" type="curve"/>
+      <point x="835" y="96" type="line"/>
       <point x="835" y="337" type="line"/>
       <point x="835" y="563"/>
       <point x="658" y="740"/>
@@ -37,10 +33,7 @@
       <point x="608" y="660"/>
       <point x="746" y="522"/>
       <point x="746" y="347" type="curve"/>
-      <point x="746" y="223" type="line"/>
-      <point x="746" y="204"/>
-      <point x="744" y="185"/>
-      <point x="741" y="167" type="curve"/>
+      <point x="746" y="167" type="line"/>
       <point x="604" y="167" type="line"/>
       <point x="604" y="175"/>
       <point x="604" y="183"/>
