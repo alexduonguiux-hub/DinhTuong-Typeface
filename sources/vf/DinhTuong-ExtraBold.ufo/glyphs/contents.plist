@@ -262,6 +262,14 @@
     <string>aogonek.glif</string>
     <key>aring</key>
     <string>aring.glif</string>
+    <key>arrowdown</key>
+    <string>arrowdown.glif</string>
+    <key>arrowleft</key>
+    <string>arrowleft.glif</string>
+    <key>arrowright</key>
+    <string>arrowright.glif</string>
+    <key>arrowup</key>
+    <string>arrowup.glif</string>
     <key>asciicircum</key>
     <string>asciicircum.glif</string>
     <key>asciitilde</key>
@@ -910,6 +918,14 @@
     <string>uni2009.glif</string>
     <key>uni202F</key>
     <string>uni202F_.glif</string>
+    <key>uni2196</key>
+    <string>uni2196.glif</string>
+    <key>uni2197</key>
+    <string>uni2197.glif</string>
+    <key>uni2198</key>
+    <string>uni2198.glif</string>
+    <key>uni2199</key>
+    <string>uni2199.glif</string>
     <key>uogonek</key>
     <string>uogonek.glif</string>
     <key>uring</key>

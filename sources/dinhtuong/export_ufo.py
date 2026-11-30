@@ -65,7 +65,7 @@ info.openTypeOS2WinAscent, info.openTypeOS2WinDescent = os2.usWinAscent, os2.usW
 info.openTypeHheaAscender, info.openTypeHheaDescender, info.openTypeHheaLineGap = hh.ascent, hh.descent, hh.lineGap
 info.openTypeOS2Selection = [b for b in (7, 8) if os2.fsSelection & (1 << b)]
 info.postscriptFontName = nm(6)
-info.postscriptUnderlinePosition = f['post'].underlinePosition       # U1 (1.011): the generators' underline
+info.postscriptUnderlinePosition = f['post'].underlinePosition       # U1 (1.010): the generators' underline
 info.postscriptUnderlineThickness = f['post'].underlineThickness
 w.writeInfo(info)
 

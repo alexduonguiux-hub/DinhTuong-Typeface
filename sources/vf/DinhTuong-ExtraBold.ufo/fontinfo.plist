@@ -55,6 +55,10 @@
     <integer>350</integer>
     <key>postscriptFontName</key>
     <string>DinhTuong-ExtraBold</string>
+    <key>postscriptUnderlinePosition</key>
+    <integer>-75</integer>
+    <key>postscriptUnderlineThickness</key>
+    <integer>60</integer>
     <key>styleMapFamilyName</key>
     <string>Dinh Tuong ExtraBold</string>
     <key>styleMapStyleName</key>

@@ -2,7 +2,7 @@
 
 ## 1.010 (2026-11-30)
 Heavier weights keep Regular's proportions; the ẞ folds deeper; the symbols are rebuilt; B and 8 stand on their larger
-lower bowls; figures kern evenly. (Revised 2026-11-24, 2026-11-29 and 2026-11-30: the first 1.010 build of 2026-11-23 took half the width growth; the
+lower bowls; figures kern evenly; arrows join the font and the underline follows the weight. (Revised 2026-11-24, 2026-11-29 and 2026-11-30: the first 1.010 build of 2026-11-23 took half the width growth; the
 release of 2026-11-29 08:23 had no B / 8 / 2 / ẞ-fold changes, the 10:04 release kept ẞ's heavy diagonal, and the 15:54 release
 the figures' class kerning (and the R16g build of 2026-11-30 kerned each weight on its own); each was first built as 1.011 and folded in here.)
 
@@ -39,6 +39,12 @@ the figures' class kerning (and the R16g build of 2026-11-30 kerned each weight 
   over xt - xj and top - yj it came out about 30 % heavier, more so once L-ẞ-b made it steeper: 115 / 137 / 175 / 195
   -> 88 / 103 / 130 / 145 (V and A: 90 / 103 / 131 / 147).
 
+### Metrics
+- **Underline (U1):** 60 u in every weight (it was ufo2ft's default 50 u, light under Bold / Extra Bold); its top stays
+  75 u under the baseline. One value for the family: Google Fonts and the universal profile require the same underline
+  thickness in every font of a family (a per-weight 49 / 57 / 72 / 80 u, tried, failed opentype/family/
+  underline_thickness). Written by the generators (post) and carried into the UFO masters.
+
 ### Kerning
 - **R16g** ('Kiêm tra lại kerning các cặp số' -> 'Cân đều'): figures are spaced (R16), not kerned by the letters'
   class kerning, which opened every pair before 3 and 5 by +25..+40 in Bold / Extra Bold (93 33 43 25: 1.32-1.39 x the
@@ -61,6 +67,11 @@ the figures' class kerning (and the R16g build of 2026-11-30 kerned each weight 
   24 -50, 74 -80, 94 -40, 67 -105, 69 -60, 76 -20, 87 -15, 41 -20, 93 / 33 / 43 / 25 0 (71 +5 in Extra Bold only).
 
 ### Symbols
+- **Arrows (A1-arrows**, 'Lỗi underline sympol bị gãy khi đứng chung với chữ'; drawn after the designer's sketch): the
+  font had no arrows, so → fell back to another font and the underline broke where that font took over. ← ↑ → ↓ ↖ ↗ ↘ ↙
+  are now in the font: the shaft weighs the math stroke (as + -) on the math axis; the head is two open bars at 45°, the
+  shaft's weight, with square ends, cut vertically at the tip as tall as the shaft; each outer edge runs back 0.315 of
+  the 600 u length (head 0.75 of it). The other seven are the → turned.
 - **@ (R0b-3**, 'ký tự @ không nên dùng chữ a có râu móc'): the a inside is the single-storey a (bowl + stem, built as
   d and q), not the hooded a. **R17d** ('đuôi @ nên dài sát mép phải', 'đuôi @ bị dính vào thân rồi'): the ring's tail
   runs round the bottom toward the right side and ends in a vertical cut where the ring's inner edge stands one foot

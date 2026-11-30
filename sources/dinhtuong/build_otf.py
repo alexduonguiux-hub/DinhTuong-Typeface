@@ -133,11 +133,11 @@ def build(kern_file=None):
                 ySubscriptXSize=650, ySubscriptYSize=600, ySubscriptYOffset=75,
                 ySuperscriptXSize=650, ySuperscriptYSize=600, ySuperscriptYOffset=350,
                 yStrikeoutSize=70, yStrikeoutPosition=300, version=4)
-    # U1 (1.011, 'underline ... bị gãy'): the underline weighs half the caps stem in every weight (it was 50 u in all four
-    # final fonts - ufo2ft's default - so Bold / Extra Bold underlined text with a Regular-weight rule); its top stays
-    # where it was, 75 u under the baseline
-    _V = __import__('glyphs_c').V
-    fb.setupPost(italicAngle=-FM.ANGLE if italic else 0, underlinePosition=-75, underlineThickness=round(0.5 * _V),
+    # U1 (1.010, 'underline ... bị gãy'): one underline for the family, 60 u (about half the stem between Medium and Bold;
+    # ufo2ft's default 50 u was light under Bold / Extra Bold); Google Fonts and the universal profile require the same
+    # post.underlineThickness in every font of a family (a per-weight rule failed opentype/family/underline_thickness).
+    # Its top stays 75 u under the baseline.
+    fb.setupPost(italicAngle=-FM.ANGLE if italic else 0, underlinePosition=-75, underlineThickness=60,
                  isFixedPitch=0)
     nm = {'copyright': '© 2026 ĐIZAI studio (dizai.studio)',
           'familyName': fam1, 'styleName': sub2,
