@@ -8,7 +8,9 @@ VERSION=${VERSION:-1.003}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT/sources/dinhtuong"
 for w in regular medium bold extrabold; do LC_OPT=f A2_WEIGHT=$w python3 lcsym.py; done
-for w in regular medium bold extrabold; do
+# R16g-d (1.010): Bold first - it solves the figure kerning (out/r16g_bold.json) that the other weights take
+LC_OPT=f A2_WEIGHT=bold REL=$VERSION OUTD="$ROOT/sources/out" sh -c "python3 lcfont.py && python3 build96.py"
+for w in regular medium extrabold; do
   LC_OPT=f A2_WEIGHT=$w REL=$VERSION OUTD="$ROOT/sources/out" sh -c "python3 lcfont.py && python3 build96.py" &
 done
 wait

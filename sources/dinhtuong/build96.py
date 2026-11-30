@@ -364,26 +364,58 @@ import numpy as _np16
 from geo import CAP
 _sl16, _D16 = kern.band_rows(0, CAP), 0.12 * CAP
 R16G_TOL, R16G_MIN = 0.08, 40
-def _white16(a, b):
+# R16g-c (1.010, designer, on the R16g proof: 'Kerning 24 hơi xa', '74 nữa' / '74 cần gần hơn', '94 luôn', '67 nữa', '69 hơi xa',
+# '76'; '87 không sao'): the 0.12 cap depth does not see the deep wedge beside 4's open diagonal side or under 7's bar
+# (24: 1.06 x the median, its ink 182 u apart in Regular) - as S1e found for r. The pairs the designer reads as apart
+# (R16G_CLOSE) are measured DEEP (0.30 cap, S1e's depth) and close to the deep median of the figure pairs, ink still
+# >= R16G_MIN. A deep measure for every pair (tried) also closed pairs the designer reads as even (87 at 1.23 x the deep
+# median), so it is kept to these pairs; any other pair the designer marks joins the list.
+R16G_CLOSE = ['24', '74', '94', '67', '76', '69']
+_D16_DEEP = 0.30 * CAP
+def _white16(a, b, D=None):
+    D = _D16 if D is None else D
     lA, rA, aA = kern.mask(G[a]); lB, rB, aB = kern.mask(G[b])
     ra, lb = rA[_sl16], lB[_sl16]
     ra = _np16.where(_np16.isnan(ra), -1e9, ra); lb = _np16.where(_np16.isnan(lb), 1e9, lb)
-    ra = _np16.maximum(ra, _np16.nanmax(rA[_sl16]) - _D16); lb = _np16.minimum(lb, _np16.nanmin(lB[_sl16]) + _D16)
+    ra = _np16.maximum(ra, _np16.nanmax(rA[_sl16]) - D); lb = _np16.minimum(lb, _np16.nanmin(lB[_sl16]) + D)
     return float(_np16.mean(aA - ra + lb))
 FIG16 = [d for d in '0123456789' if d in G]
 _w16 = {a + b: _white16(a, b) for a in FIG16 for b in FIG16}
+_wd16 = {a + b: _white16(a, b, _D16_DEEP) for a in FIG16 for b in FIG16}
 _med16 = float(_np16.median(list(_w16.values())))
+_medd16 = float(_np16.median(list(_wd16.values())))
+# R16g-d (1.010, designer: 'kerning số giữa regular và bold không đều. bản bold kerning chuẩn hơn' -> 'làm theo bold'):
+# the figure kerning is solved once, in Bold (R16g / R16g-c), and every other weight takes Bold's value for each pair
+# (out/r16g_bold.json, written by the Bold build, which generate.sh runs first); each weight still keeps its ink
+# R16G_MIN apart (only ever opens Bold's value).
+_R16G_FILE = os.path.join(OUTD, 'r16g_bold.json')
+_r16g_bold = None if W8 == 'bold' else json.load(open(_R16G_FILE))
 r16g = {}
 for p16, w16 in _w16.items():
+    if _r16g_bold is not None:
+        k = _r16g_bold[p16]
+        gap = kern.raw_gap(G[p16[0]], G[p16[1]], -400, 1240, k)
+        if gap < R16G_MIN:
+            k += int(math.ceil((R16G_MIN - gap) / 5.0)) * 5
+        K['exceptions'][p16] = k
+        r16g[p16] = k
+        continue
     k = 0
+    need = 0.0
     if w16 > _med16 * (1 + R16G_TOL):
-        k = -int(round((w16 - _med16) / 5.0)) * 5
+        need = w16 - _med16
+    if p16 in R16G_CLOSE:
+        need = max(need, _wd16[p16] - _medd16)
+    if need > 0:
+        k = -int(round(need / 5.0)) * 5
         gap = kern.raw_gap(G[p16[0]], G[p16[1]], -400, 1240, k)
         if gap < R16G_MIN:
             k = min(0, k + int(math.ceil((R16G_MIN - gap) / 5.0)) * 5)
     K['exceptions'][p16] = k
     r16g[p16] = k
-print('R16g figure pairs: median white', round(_med16), 'kerned', {p: v for p, v in r16g.items() if v})
+if W8 == 'bold':
+    json.dump(r16g, open(_R16G_FILE, 'w'), indent=0, sort_keys=True)
+print('R16g figure pairs (' + ('solved' if W8 == 'bold' else 'from Bold') + '): median white', round(_med16), 'deep', round(_medd16), 'kerned', {p: v for p, v in r16g.items() if v})
 
 # R16f (20/11 'chỉnh kerning các cặp r luôn'): after the lighter Bold (W1-q) the r's arm came 1-3 u inside the 26 u
 # guard (rc r3 23, rz rS 24 against the final outlines). Last, every pair after r / ŕ ř ŗ is held R16F_MIN apart

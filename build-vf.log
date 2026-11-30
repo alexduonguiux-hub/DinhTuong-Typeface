@@ -1,0 +1,7 @@
+[1/3] buildVariable
+fontmake --output-path /tmp/tmplcgpb651 -o variable -m vf/DinhTuong.designspace --filter ... --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter -e 0.0004
+[2/3] fix
+gftools-fix-font -o ../fonts/variable/DinhTuong[wght].ttf /tmp/tmplcgpb651
+[3/3] gftools-gen-stat --inplace  -- '../fonts/variable/DinhTuong[wght].ttf' && touch /tmp/tmpb8zahwct.buildStatstamp
+['../fonts/variable/DinhTuong[wght].ttf']
+Saving font to ../fonts/variable/DinhTuong[wght].ttf
